@@ -343,3 +343,4 @@ h2.mega,.mega{font-family:var(--mega);font-weight:800;font-stretch:125%;text-tra
 .guides a{font-weight:700;font-size:19px;color:#e9f1ef}
 .guides span{display:block;font-size:15.5px;color:#b9cfcb;margin-top:4px}
 @media (max-width:520px){.hero__steps{flex-direction:column;gap:8px}.article .tool__list li{flex-direction:column;gap:2px}}
+.article h1{overflow-wrap:break-word}
