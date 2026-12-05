@@ -39,6 +39,7 @@
       <a href="/#try">Try it</a>
       <a href="/#fares">Pricing</a>
       <a href="/#questions">Questions</a>
+      <a href="/guides/">Guides</a>
       <a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-nav" target="_blank" rel="noopener">Add to Chrome</a>
     </nav>
   </div>
@@ -77,7 +78,7 @@
     }
   }
 }</code></pre>
-<p>To turn that into Markdown yourself, you need a script that walks each conversation's <code>mapping</code> from the root, follows the active branch, and writes each message out with a role heading. Here is a minimal version in Python:</p>
+<p>To turn that into Markdown yourself, you need a script that walks each conversation's <code>mapping</code> from the root, follows the active branch, and writes each message out with a role heading. Here is a minimal version in Python. Or skip the script: drop the ZIP into our <a href="/conversations-json-to-markdown/">free conversations.json converter</a>, which does the same in your browser.</p>
 <pre class="code" data-lang="python"><code>import json, pathlib, re
 
 data = json.load(open(&quot;conversations.json&quot;))
@@ -159,7 +160,7 @@ It grows like $\varphi^n/\sqrt{5}$.
 <h2>Common questions</h2>
 <details><summary>Is there an automated way to export ChatGPT conversations to Markdown?</summary><p>Yes. Ferry Pro's full-history export reads your chat list from your logged-in session and saves every conversation as its own Markdown file in one ZIP, and auto-capture keeps a local queue of the ChatGPT chats you open so you can export them later. Without an extension, the closest option is the official export plus a script like the one above, which you rerun each time you request a new export.</p></details><details><summary>Can I turn a ChatGPT share link into Markdown?</summary><p>Not with Ferry. It exports chats in your own ChatGPT account, and a share link opens a read-only page it doesn't read. For a chat someone shared with you, copying the text is the simplest route.</p></details><details><summary>Does ChatGPT have a built-in &quot;export to Markdown&quot; button?</summary><p>No. ChatGPT can share a chat as a link or export your whole account as JSON, but it has no option to save a single conversation as a Markdown file. Copying the page works for short replies but usually breaks code blocks and tables.</p></details><details><summary>How long does the official ChatGPT export take?</summary><p>OpenAI says it can take up to 7 days to arrive. The download link expires 24 hours after you receive it.</p></details><details><summary>Does Ferry upload my conversation anywhere?</summary><p>No. The conversion runs in your browser and the file is saved on your computer. Ferry reads the chat when you click it, or as you browse if you turn on Pro auto-capture.</p></details><details><summary>Can I export all my ChatGPT chats at once with Ferry?</summary><p>Yes, with Pro. It reads your conversation list from your logged-in session and packs every chat into one ZIP of Markdown files.</p></details><details><summary>Will code blocks keep their language?</summary><p>Yes. Fenced code blocks keep their language tag (for example <code>```python</code>), so syntax highlighting works in Obsidian, GitHub and most editors.</p></details>
 <p class="cta"><a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-install" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></p>
-<p class="related">More guides: <a href="/export-claude-to-obsidian/">Export Claude to Obsidian</a> · <a href="/chatgpt-claude-to-notion/">Save ChatGPT and Claude chats to Notion</a> · <a href="/export-gemini-chats-to-markdown/">Export Gemini chats to Markdown</a></p>
+<p class="related">More guides: <a href="/export-single-chatgpt-conversation/">Export one ChatGPT conversation</a> · <a href="/export-chatgpt-to-pdf/">Export ChatGPT to PDF</a> · <a href="/conversations-json-to-markdown/">Free conversations.json converter</a> · <a href="/export-claude-to-markdown/">Export Claude to Markdown</a></p>
 </div></div></main>
 <footer class="foot">
     <div class="wrap">
@@ -169,7 +170,7 @@ It grows like $\varphi^n/\sqrt{5}$.
     </div>
     <div class="foot__row">
       <div><p class="foot__about">Ferry is a browser extension by Techcesories LLC, Georgia. Not affiliated with OpenAI, Anthropic or Google.</p></div>
-      <div><h3>Guides</h3><ul><li><a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a></li><li><a href="/export-claude-to-obsidian/">Export Claude to Obsidian</a></li><li><a href="/chatgpt-claude-to-notion/">Save chats to Notion</a></li><li><a href="/export-gemini-chats-to-markdown/">Export Gemini to Markdown</a></li></ul></div>
+      <div><h3>Guides</h3><ul><li><a href="/conversations-json-to-markdown/">Free conversations.json converter</a></li><li><a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a></li><li><a href="/export-chatgpt-to-pdf/">Export ChatGPT to PDF</a></li><li><a href="/export-claude-to-markdown/">Export Claude to Markdown</a></li><li><a href="/export-claude-to-obsidian/">Export Claude to Obsidian</a></li><li><a href="/back-up-ai-chats/">Back up all your AI chats</a></li><li><a href="/guides/">All guides</a></li></ul></div>
       <div><h3>Ferry</h3><ul><li><a href="/#crossing">How it works</a></li><li><a href="/#fares">Pricing</a></li><li><a href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao/reviews" target="_blank" rel="noopener" data-goatcounter-click="cta-review">Leave a review</a></li></ul></div>
       <div><h3>Company</h3><ul><li><a href="mailto:contactus@techcesories.com">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li></ul></div>
     </div>

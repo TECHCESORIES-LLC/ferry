@@ -16,7 +16,7 @@
 <meta name="twitter:title" content="How to Export Claude Chats to Obsidian (2026) | Ferry" />
 <meta name="twitter:description" content="Save Claude conversations as Obsidian notes: copy and paste, Claude&#x27;s data export with a script, or one click with Ferry. Front matter included." />
 <meta name="twitter:image" content="https://ferry.techcesories.com/og.png" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to export Claude chats to Obsidian", "description": "Save Claude conversations as Obsidian notes: copy and paste, Claude's data export with a script, or one click with Ferry. Front matter included.", "url": "https://ferry.techcesories.com/export-claude-to-obsidian/", "image": "https://ferry.techcesories.com/og.png", "dateModified": "2026-11-24", "author": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}, "publisher": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to export Claude chats to Obsidian", "description": "Save Claude conversations as Obsidian notes: copy and paste, Claude's data export with a script, or one click with Ferry. Front matter included.", "url": "https://ferry.techcesories.com/export-claude-to-obsidian/", "image": "https://ferry.techcesories.com/og.png", "datePublished": "2026-06-26", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}, "publisher": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ferry", "item": "https://ferry.techcesories.com/"}, {"@type": "ListItem", "position": 2, "name": "Claude to Obsidian", "item": "https://ferry.techcesories.com/export-claude-to-obsidian/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Claude have a built-in Obsidian export?", "acceptedAnswer": {"@type": "Answer", "text": "No. Claude can copy single replies as Markdown and export your whole account as JSON, but it has no direct export to Obsidian."}}, {"@type": "Question", "name": "Do I need an Obsidian plugin for Ferry?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ferry uses the standard way Obsidian accepts new notes from other apps. You only set your vault name once."}}, {"@type": "Question", "name": "Do Claude artifacts come along?", "acceptedAnswer": {"@type": "Answer", "text": "Code blocks in the chat are kept as fenced code. With Pro, code can also be saved as separate files next to the Markdown."}}, {"@type": "Question", "name": "Can I move my whole Claude history into Obsidian?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ferry Pro exports every Claude chat as Markdown files in one ZIP, which you can unzip straight into your vault folder."}}, {"@type": "Question", "name": "Is my conversation sent to Ferry?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ferry converts the chat in your browser and passes it to Obsidian on your computer."}}]}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -39,6 +39,7 @@
       <a href="/#try">Try it</a>
       <a href="/#fares">Pricing</a>
       <a href="/#questions">Questions</a>
+      <a href="/guides/">Guides</a>
       <a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-nav" target="_blank" rel="noopener">Add to Chrome</a>
     </nav>
   </div>
@@ -46,7 +47,7 @@
 <main id="top" class="article"><div class="wrap"><div class="sheet glass">
 <p class="crumb"><a href="/">Ferry</a> / Guides / Claude to Obsidian</p>
 <h1>How to export Claude chats to Obsidian</h1>
-<p class="updated">Updated November 24, 2026</p>
+<p class="updated">Published June 26, 2026 · Updated December 5, 2026</p>
 
 <p class="lead">Obsidian is just a folder of Markdown files, which makes it a great home for Claude conversations you want to keep. The hard part is getting them out of Claude in a format Obsidian can use. Here are the manual routes and the one-click route, with what each one costs you in time.</p>
 
@@ -66,7 +67,7 @@
 <li class="step">Click <b>Export data</b>. You can't start an export from the iOS or Android apps.</li>
 <li class="step">Download the file from the email. The link expires 24 hours after it is created and may only work once.</li>
 </ol>
-<p>The download is JSON. Each conversation holds a list of messages with a sender and text, which you would need to convert into one Markdown file per chat. A short Python script can do it:</p>
+<p>The download is JSON. Each conversation holds a list of messages with a sender and text, which you would need to convert into one Markdown file per chat. Our <a href="/conversations-json-to-markdown/">free converter</a> does this in your browser, or a short Python script can do it:</p>
 <pre class="code" data-lang="python"><code>import json, pathlib, re
 
 convos = json.load(open(&quot;conversations.json&quot;))
@@ -131,7 +132,7 @@ The planner skips the index because...</code></pre>
 <h2>Common questions</h2>
 <details><summary>Does Claude have a built-in Obsidian export?</summary><p>No. Claude can copy single replies as Markdown and export your whole account as JSON, but it has no direct export to Obsidian.</p></details><details><summary>Do I need an Obsidian plugin for Ferry?</summary><p>No. Ferry uses the standard way Obsidian accepts new notes from other apps. You only set your vault name once.</p></details><details><summary>Do Claude artifacts come along?</summary><p>Code blocks in the chat are kept as fenced code. With Pro, code can also be saved as separate files next to the Markdown.</p></details><details><summary>Can I move my whole Claude history into Obsidian?</summary><p>Yes. Ferry Pro exports every Claude chat as Markdown files in one ZIP, which you can unzip straight into your vault folder.</p></details><details><summary>Is my conversation sent to Ferry?</summary><p>No. Ferry converts the chat in your browser and passes it to Obsidian on your computer.</p></details>
 <p class="cta"><a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-install" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></p>
-<p class="related">More guides: <a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a> · <a href="/chatgpt-claude-to-notion/">Save ChatGPT and Claude chats to Notion</a> · <a href="/export-gemini-chats-to-markdown/">Export Gemini chats to Markdown</a></p>
+<p class="related">More guides: <a href="/export-claude-to-markdown/">Export Claude to Markdown</a> · <a href="/conversations-json-to-markdown/">Free conversations.json converter</a> · <a href="/chatgpt-claude-to-notion/">Save ChatGPT and Claude chats to Notion</a> · <a href="/back-up-ai-chats/">Back up all your AI chats</a></p>
 </div></div></main>
 <footer class="foot">
     <div class="wrap">
@@ -141,7 +142,7 @@ The planner skips the index because...</code></pre>
     </div>
     <div class="foot__row">
       <div><p class="foot__about">Ferry is a browser extension by Techcesories LLC, Georgia. Not affiliated with OpenAI, Anthropic or Google.</p></div>
-      <div><h3>Guides</h3><ul><li><a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a></li><li><a href="/export-claude-to-obsidian/">Export Claude to Obsidian</a></li><li><a href="/chatgpt-claude-to-notion/">Save chats to Notion</a></li><li><a href="/export-gemini-chats-to-markdown/">Export Gemini to Markdown</a></li></ul></div>
+      <div><h3>Guides</h3><ul><li><a href="/conversations-json-to-markdown/">Free conversations.json converter</a></li><li><a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a></li><li><a href="/export-chatgpt-to-pdf/">Export ChatGPT to PDF</a></li><li><a href="/export-claude-to-markdown/">Export Claude to Markdown</a></li><li><a href="/export-claude-to-obsidian/">Export Claude to Obsidian</a></li><li><a href="/back-up-ai-chats/">Back up all your AI chats</a></li><li><a href="/guides/">All guides</a></li></ul></div>
       <div><h3>Ferry</h3><ul><li><a href="/#crossing">How it works</a></li><li><a href="/#fares">Pricing</a></li><li><a href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao/reviews" target="_blank" rel="noopener" data-goatcounter-click="cta-review">Leave a review</a></li></ul></div>
       <div><h3>Company</h3><ul><li><a href="mailto:contactus@techcesories.com">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li></ul></div>
     </div>

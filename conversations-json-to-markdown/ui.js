@@ -1,0 +1,86 @@
+(function () {
+  'use strict';
+  var C = window.FerryConvert;
+  var drop = document.getElementById('drop');
+  var input = document.getElementById('file');
+  var status = document.getElementById('status');
+  var result = document.getElementById('result');
+  var list = document.getElementById('list');
+  var dlZip = document.getElementById('dl-zip');
+  var dlOne = document.getElementById('dl-one');
+  var current = null;
+
+  function say(msg, bad) { status.textContent = msg; status.classList.toggle('bad', !!bad); }
+  function opts() {
+    return {
+      frontmatter: document.getElementById('o-fm').checked,
+      datePrefix: document.getElementById('o-date').checked,
+      includeTools: document.getElementById('o-tools').checked,
+      includeThinking: document.getElementById('o-think').checked
+    };
+  }
+  function save(blob, name) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  async function handle(file) {
+    if (!file) return;
+    result.hidden = true; current = null;
+    say('Reading ' + file.name + '…');
+    try {
+      var texts;
+      if (/\.zip$/i.test(file.name)) {
+        texts = await C.readZipConversations(await file.arrayBuffer());
+        if (!texts.length) throw new Error('No conversations.json inside that ZIP.');
+      } else {
+        texts = [{ name: file.name, text: await file.text() }];
+      }
+      var all = [];
+      texts.forEach(function (t) {
+        var data = JSON.parse(t.text);
+        if (!Array.isArray(data)) throw new Error('That file is JSON, but not a list of conversations.');
+        all = all.concat(data);
+      });
+      run(all);
+    } catch (e) {
+      say(e && e.message && !/JSON at position|Unexpected token/.test(e.message) ? e.message : 'That file could not be read as a ChatGPT or Claude export.', true);
+    }
+  }
+
+  function run(all) {
+    var res = C.convertAll(all, opts());
+    current = { all: all, res: res };
+    var src = res.kind === 'chatgpt' ? 'ChatGPT' : 'Claude';
+    if (!res.files.length) { say('No conversations found in that file. Is it the conversations.json from a ChatGPT or Claude export?', true); return; }
+    say(res.files.length + ' ' + src + (res.files.length === 1 ? ' chat' : ' chats') + ' converted. Nothing left your computer.');
+    list.innerHTML = res.files.slice(0, 200).map(function (f) {
+      return '<li><span>' + esc(f.title) + '</span><small>' + (f.date || '') + ' · ' + f.turns + (f.turns === 1 ? ' turn' : ' turns') + '</small></li>';
+    }).join('') + (res.files.length > 200 ? '<li><small>…and ' + (res.files.length - 200) + ' more</small></li>' : '');
+    result.hidden = false;
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: 'converter-' + res.kind, title: 'converter used', event: true });
+    }
+  }
+
+  ['o-fm', 'o-date', 'o-tools', 'o-think'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', function () { if (current) run(current.all); });
+  });
+  dlZip.addEventListener('click', function () {
+    if (!current) return;
+    save(C.makeZip(current.res.files), current.res.kind + '-chats-markdown.zip');
+  });
+  dlOne.addEventListener('click', function () {
+    if (!current) return;
+    var text = current.res.files.map(function (f) { return f.text; }).join('\n\n---\n\n');
+    save(new Blob([text], { type: 'text/markdown' }), current.res.kind + '-chats.md');
+  });
+  input.addEventListener('change', function () { handle(input.files[0]); });
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { handle(e.dataTransfer.files[0]); });
+  if (!('DecompressionStream' in window)) document.getElementById('zipnote').hidden = false;
+})();

@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Export Claude Conversations to Markdown (2026) | Ferry</title>
+<meta name="description" content="Claude has no Markdown export. Three ways to save Claude chats as .md files: copy replies, convert the official export for free, or one click with Ferry." />
+<link rel="canonical" href="https://ferry.techcesories.com/export-claude-to-markdown/" />
+<meta name="theme-color" content="#051a1f" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ferry" />
+<meta property="og:title" content="How to Export Claude Conversations to Markdown (2026) | Ferry" />
+<meta property="og:description" content="Claude has no Markdown export. Three ways to save Claude chats as .md files: copy replies, convert the official export for free, or one click with Ferry." />
+<meta property="og:url" content="https://ferry.techcesories.com/export-claude-to-markdown/" />
+<meta property="og:image" content="https://ferry.techcesories.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How to Export Claude Conversations to Markdown (2026) | Ferry" />
+<meta name="twitter:description" content="Claude has no Markdown export. Three ways to save Claude chats as .md files: copy replies, convert the official export for free, or one click with Ferry." />
+<meta name="twitter:image" content="https://ferry.techcesories.com/og.png" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to export Claude conversations to Markdown", "description": "Claude has no Markdown export. Three ways to save Claude chats as .md files: copy replies, convert the official export for free, or one click with Ferry.", "url": "https://ferry.techcesories.com/export-claude-to-markdown/", "image": "https://ferry.techcesories.com/og.png", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}, "publisher": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ferry", "item": "https://ferry.techcesories.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://ferry.techcesories.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Claude to Markdown", "item": "https://ferry.techcesories.com/export-claude-to-markdown/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Claude have an export to Markdown option?", "acceptedAnswer": {"@type": "Answer", "text": "No. Claude can copy single replies as Markdown and export your account as JSON, but it can't save a whole conversation as a Markdown file. Ferry or the converter on this site fill that gap."}}, {"@type": "Question", "name": "What format is the Claude data export?", "acceptedAnswer": {"@type": "Answer", "text": "A ZIP file. Your conversations are in conversations.json, with each chat's title, dates and messages."}}, {"@type": "Question", "name": "Are Claude artifacts included in the export?", "acceptedAnswer": {"@type": "Answer", "text": "Anthropic's help page says the export leaves out artifacts and uploaded files. Code that appears in the chat text itself is kept."}}, {"@type": "Question", "name": "Can I export Claude chats from the mobile app?", "acceptedAnswer": {"@type": "Answer", "text": "Not the account export: Claude only offers it on the web and desktop app. Ferry also runs on desktop browsers."}}, {"@type": "Question", "name": "Is my conversation sent to Ferry?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ferry and the converter both work inside your browser. The chat text never reaches our server."}}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/site.css" />
+</head><body>
+<a class="skip" href="#top">Skip to content</a>
+<div class="page-bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72" srcset="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=1400&q=72 1400w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72 2000w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2800&q=72 2800w" sizes="100vw" alt="" style="object-position:center" decoding="async"></div>
+<header class="top" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Ferry home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f0a73a"/><path d="M7 19h18l-2.6 5.2a2 2 0 0 1-1.8 1.1H11.4a2 2 0 0 1-1.8-1.1z" fill="#0a1c1f"/><path d="M11 17V11h7l3 6z" fill="#0a1c1f"/><path d="M14 9V7h3v2" stroke="#0a1c1f" stroke-width="1.6" fill="none"/></svg>
+      Ferry
+    </a>
+    <nav aria-label="Main">
+      <a href="/#crossing">How it works</a>
+      <a href="/#try">Try it</a>
+      <a href="/#fares">Pricing</a>
+      <a href="/#questions">Questions</a>
+      <a href="/guides/">Guides</a>
+      <a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-nav" target="_blank" rel="noopener">Add to Chrome</a>
+    </nav>
+  </div>
+</header>
+<main id="top" class="article"><div class="wrap"><div class="sheet glass">
+<p class="crumb"><a href="/">Ferry</a> / <a href="/guides/">Guides</a> / Claude to Markdown</p>
+<h1>How to export Claude conversations to Markdown</h1>
+<p class="updated">Published December 5, 2026</p>
+
+<p class="lead">Claude can copy a single reply as Markdown and export your whole account as a ZIP of JSON. It has no option to save a full conversation, with your prompts, as a Markdown file. Here are three ways to get there, depending on whether you need one chat or all of them.</p>
+
+<h2>Method 1: copy replies as Markdown</h2>
+<ol>
+<li class="step">Open the conversation on claude.ai.</li>
+<li class="step">Hover over a reply and click the copy icon. Claude copies that reply as Markdown.</li>
+<li class="step">Paste it into a <code>.md</code> file or your notes app, and copy your own prompts in by hand.</li>
+</ol>
+<p>Good for keeping one answer. Slow for a whole conversation.</p>
+
+<h2>Method 2: the official export plus a converter</h2>
+<ol>
+<li class="step">On claude.ai or Claude Desktop, click your initials, then <b>Settings</b> and <b>Privacy</b>.</li>
+<li class="step">Click <b>Export data</b>. You can't start an export from the iOS or Android apps.</li>
+<li class="step">Download the file from the email. The link expires 24 hours after it is created.</li>
+<li class="step">Drop the ZIP into our <a href="/conversations-json-to-markdown/">free converter</a>. You get one Markdown file per chat, converted in your browser.</li>
+</ol>
+<p>The export holds the text of every conversation in <code>conversations.json</code>. Anthropic's help page says artifacts and files you uploaded are not included, so save any artifact you need from the chat itself.</p>
+
+<h2>Method 3: Ferry, one click per chat (free)</h2>
+<ol>
+<li class="step">Install Ferry from the Chrome Web Store (Chrome, Edge, Brave or Arc).</li>
+<li class="step">Open the Claude chat and click the Ferry icon.</li>
+<li class="step">Pick an output: download Markdown, copy it to the clipboard, or send it to Obsidian.</li>
+</ol>
+<p>Your prompts and Claude's replies come out in order, with code blocks and their language tags, tables and math intact. With Pro, code blocks can also be saved as separate files, and you can export every Claude chat to one ZIP without waiting for the email.</p>
+
+<h2>What each method keeps</h2>
+<table>
+<tr><th></th><th>Copy</th><th>Export + converter</th><th>Ferry</th></tr>
+<tr><td>Your prompts</td><td>Typed by hand</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Code blocks with language</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>One chat on demand</td><td>Yes</td><td>No, all at once</td><td>Yes</td></tr>
+<tr><td>Whole history</td><td>No</td><td>Yes</td><td>Pro</td></tr>
+<tr><td>Wait</td><td>None</td><td>Until the email arrives</td><td>None</td></tr>
+</table>
+
+<h2>Common questions</h2>
+<details><summary>Does Claude have an export to Markdown option?</summary><p>No. Claude can copy single replies as Markdown and export your account as JSON, but it can't save a whole conversation as a Markdown file. Ferry or the converter on this site fill that gap.</p></details><details><summary>What format is the Claude data export?</summary><p>A ZIP file. Your conversations are in <code>conversations.json</code>, with each chat's title, dates and messages.</p></details><details><summary>Are Claude artifacts included in the export?</summary><p>Anthropic's help page says the export leaves out artifacts and uploaded files. Code that appears in the chat text itself is kept.</p></details><details><summary>Can I export Claude chats from the mobile app?</summary><p>Not the account export: Claude only offers it on the web and desktop app. Ferry also runs on desktop browsers.</p></details><details><summary>Is my conversation sent to Ferry?</summary><p>No. Ferry and the converter both work inside your browser. The chat text never reaches our server.</p></details>
+<p class="cta"><a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-install" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></p>
+<p class="related">More guides: <a href="/export-claude-to-obsidian/">Export Claude to Obsidian</a> · <a href="/conversations-json-to-markdown/">Free conversations.json to Markdown converter</a> · <a href="/back-up-ai-chats/">Back up ChatGPT, Claude and Gemini chats</a></p>
+</div></div></main>
+<footer class="foot">
+    <div class="wrap">
+    <div class="foot__close">
+      <h2 class="mega">Keep every chat you've ever had</h2>
+      <a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-close" target="_blank" rel="noopener">Add to Chrome, free</a>
+    </div>
+    <div class="foot__row">
+      <div><p class="foot__about">Ferry is a browser extension by Techcesories LLC, Georgia. Not affiliated with OpenAI, Anthropic or Google.</p></div>
+      <div><h3>Guides</h3><ul><li><a href="/conversations-json-to-markdown/">Free conversations.json converter</a></li><li><a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a></li><li><a href="/export-chatgpt-to-pdf/">Export ChatGPT to PDF</a></li><li><a href="/export-claude-to-markdown/">Export Claude to Markdown</a></li><li><a href="/export-claude-to-obsidian/">Export Claude to Obsidian</a></li><li><a href="/back-up-ai-chats/">Back up all your AI chats</a></li><li><a href="/guides/">All guides</a></li></ul></div>
+      <div><h3>Ferry</h3><ul><li><a href="/#crossing">How it works</a></li><li><a href="/#fares">Pricing</a></li><li><a href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao/reviews" target="_blank" rel="noopener" data-goatcounter-click="cta-review">Leave a review</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="mailto:contactus@techcesories.com">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li></ul></div>
+    </div>
+    <div class="foot__legal"><span>© 2026 Techcesories LLC · Photographs via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span><span>ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic. Gemini is a trademark of Google LLC.</span></div>
+  </div>
+</footer>
+<script src="/home.js" defer></script>
+<script data-goatcounter="https://techcesories.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

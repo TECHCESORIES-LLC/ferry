@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert ChatGPT or Claude conversations.json to Markdown (Free) | Ferry</title>
+<meta name="description" content="Free converter: drop your ChatGPT or Claude data export and get one Markdown file per chat. Code, tables and math kept. Runs in your browser, nothing uploaded." />
+<link rel="canonical" href="https://ferry.techcesories.com/conversations-json-to-markdown/" />
+<meta name="theme-color" content="#051a1f" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ferry" />
+<meta property="og:title" content="Convert ChatGPT or Claude conversations.json to Markdown (Free) | Ferry" />
+<meta property="og:description" content="Free converter: drop your ChatGPT or Claude data export and get one Markdown file per chat. Code, tables and math kept. Runs in your browser, nothing uploaded." />
+<meta property="og:url" content="https://ferry.techcesories.com/conversations-json-to-markdown/" />
+<meta property="og:image" content="https://ferry.techcesories.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Convert ChatGPT or Claude conversations.json to Markdown (Free) | Ferry" />
+<meta name="twitter:description" content="Free converter: drop your ChatGPT or Claude data export and get one Markdown file per chat. Code, tables and math kept. Runs in your browser, nothing uploaded." />
+<meta name="twitter:image" content="https://ferry.techcesories.com/og.png" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "conversations.json to Markdown converter", "url": "https://ferry.techcesories.com/conversations-json-to-markdown/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free in-browser converter that turns a ChatGPT or Claude data export (ZIP or conversations.json) into one Markdown file per chat.", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ferry", "item": "https://ferry.techcesories.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://ferry.techcesories.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "conversations.json to Markdown", "item": "https://ferry.techcesories.com/conversations-json-to-markdown/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my export uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The page reads and converts the file inside your browser tab, and the download is made on your computer. The only thing the page sends is an anonymous count that the converter was used, with no chat content. You can unplug from the internet after the page loads and it still works."}}, {"@type": "Question", "name": "Does it work with Gemini exports?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Gemini's history comes from Google Takeout as an activity file, not as conversations. See the Gemini guide for the ways to get Gemini chats out as Markdown."}}, {"@type": "Question", "name": "My account has thousands of chats. Will it cope?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes. Everything runs in memory, so a very large export can take a few seconds. If a huge ZIP won't open, unzip it on your computer and drop the conversations.json file instead."}}, {"@type": "Question", "name": "Can I convert just one chat?", "acceptedAnswer": {"@type": "Answer", "text": "Convert the whole file, then pick the chat you want from the downloaded ZIP. For one chat at a time without the export, use Ferry on the open chat."}}, {"@type": "Question", "name": "Why are my images missing?", "acceptedAnswer": {"@type": "Answer", "text": "ChatGPT and Claude exports keep images and uploaded files outside the conversation text. The Markdown marks where an image was, and the image files themselves stay in your export folder."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No account, no limits, and no watermark in the files."}}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/site.css" />
+</head><body>
+<a class="skip" href="#top">Skip to content</a>
+<div class="page-bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72" srcset="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=1400&q=72 1400w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72 2000w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2800&q=72 2800w" sizes="100vw" alt="" style="object-position:center" decoding="async"></div>
+<header class="top" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Ferry home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f0a73a"/><path d="M7 19h18l-2.6 5.2a2 2 0 0 1-1.8 1.1H11.4a2 2 0 0 1-1.8-1.1z" fill="#0a1c1f"/><path d="M11 17V11h7l3 6z" fill="#0a1c1f"/><path d="M14 9V7h3v2" stroke="#0a1c1f" stroke-width="1.6" fill="none"/></svg>
+      Ferry
+    </a>
+    <nav aria-label="Main">
+      <a href="/#crossing">How it works</a>
+      <a href="/#try">Try it</a>
+      <a href="/#fares">Pricing</a>
+      <a href="/#questions">Questions</a>
+      <a href="/guides/">Guides</a>
+      <a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-nav" target="_blank" rel="noopener">Add to Chrome</a>
+    </nav>
+  </div>
+</header>
+<main id="top" class="article"><div class="wrap"><div class="sheet glass">
+<p class="crumb"><a href="/">Ferry</a> / <a href="/guides/">Guides</a> / conversations.json to Markdown</p>
+<h1>Convert conversations.json to Markdown</h1>
+<p class="updated">Published December 5, 2026</p>
+
+<p class="lead">Got your ChatGPT or Claude data export and found a giant <code>conversations.json</code> instead of readable chats? Drop the ZIP or the JSON file below. You get one clean Markdown file per conversation, with code blocks, tables and math kept as they were. It runs entirely in your browser: the file is never uploaded.</p>
+
+<div class="tool" id="drop">
+  <p class="tool__title">Drop your export ZIP or <code>conversations.json</code> here</p>
+  <p class="tool__pick"><input type="file" id="file" class="vh" accept=".zip,.json,application/json,application/zip"><label for="file" class="btn btn--ghost btn--sm">Choose a file</label></p>
+  <fieldset class="tool__opts"><legend class="vh">Options</legend>
+    <label><input type="checkbox" id="o-fm" checked> Front matter (title, dates, link)</label>
+    <label><input type="checkbox" id="o-date" checked> Date at the start of each file name</label>
+    <label><input type="checkbox" id="o-tools"> Include tool output (code runs, searches)</label>
+    <label><input type="checkbox" id="o-think"> Include Claude's thinking</label>
+  </fieldset>
+  <p id="status" class="tool__status" role="status" aria-live="polite">Works with ChatGPT and Claude exports. Nothing leaves your computer.</p>
+  <p id="zipnote" class="tool__status bad" hidden>This browser can't open ZIP files here. Unzip the export first, then drop <code>conversations.json</code>.</p>
+  <div id="result" hidden>
+    <p class="tool__dl"><button type="button" id="dl-zip" class="btn btn--beacon btn--sm" data-goatcounter-click="converter-zip">Download all as a ZIP of .md files</button> <button type="button" id="dl-one" class="btn btn--ghost btn--sm" data-goatcounter-click="converter-one">Download one combined .md</button></p>
+    <ul id="list" class="tool__list"></ul>
+  </div>
+</div>
+
+<h2>Step 1: get your export file</h2>
+<h3>ChatGPT</h3>
+<ol>
+<li class="step">On chatgpt.com, click your profile picture, then <b>Settings</b> and <b>Data controls</b>.</li>
+<li class="step">Click <b>Export data</b>, then <b>Confirm export</b>.</li>
+<li class="step">Open the email from OpenAI and click <b>Download data export</b>. OpenAI says it can take up to 7 days, and the link expires 24 hours after it arrives.</li>
+<li class="step">Drop the downloaded ZIP above. Large accounts split chats across files like <code>conversations-000.json</code>; the converter reads all of them.</li>
+</ol>
+<h3>Claude</h3>
+<ol>
+<li class="step">On claude.ai or Claude Desktop, click your initials, then <b>Settings</b> and <b>Privacy</b>.</li>
+<li class="step">Click <b>Export data</b>. You can't start it from the phone apps.</li>
+<li class="step">Download the file from the email. The link expires after 24 hours.</li>
+<li class="step">Drop the ZIP above, or unzip it and drop <code>conversations.json</code>.</li>
+</ol>
+
+<h2>Step 2: what you get</h2>
+<p>Each conversation becomes its own <code>.md</code> file, named after the chat title, with an optional date in front so the files sort by time. A converted chat looks like this:</p>
+<pre class="code" data-lang="markdown"><code>---
+title: &quot;Memoized Fibonacci&quot;
+source: ChatGPT
+created: 2026-11-30T20:53:20Z
+updated: 2026-11-30T20:55:00Z
+url: https://chatgpt.com/c/...
+---
+
+# Memoized Fibonacci
+
+## You
+
+Write a memoized Fibonacci in Python.
+
+## ChatGPT
+
+```python
+@lru_cache
+def fib(n): return n if n &lt; 2 else fib(n-1) + fib(n-2)
+```
+
+It grows like $\varphi^n/\sqrt{5}$.</code></pre>
+<p>The front matter works as Obsidian properties, so you can unzip the result straight into a vault and sort or query by source and date.</p>
+
+<h2>How the converter handles the tricky parts</h2>
+<table>
+<tr><th>In the export</th><th>In your Markdown</th></tr>
+<tr><td>Edited prompts and regenerated replies (ChatGPT keeps every branch)</td><td>Only the version you last saw, in order</td></tr>
+<tr><td>Code and code interpreter blocks</td><td>Fenced code blocks with their language tag</td></tr>
+<tr><td>Tables and LaTeX math</td><td>Kept exactly as written, so they render in Obsidian and GitHub</td></tr>
+<tr><td>Hidden system messages and web citation markers</td><td>Left out</td></tr>
+<tr><td>Images and uploaded files</td><td>A short placeholder or the file name, because exports hold no file contents in the chat text</td></tr>
+<tr><td>Tool output and Claude's thinking</td><td>Left out unless you tick the options above</td></tr>
+</table>
+
+<h2>Skip the wait next time</h2>
+<p>The official export is the only way to get your whole history without an extension, but it is slow and all or nothing. <a href="/">Ferry</a> exports the chat you have open, from ChatGPT, Claude or Gemini, as Markdown, JSON or PDF in one click, free. Ferry Pro exports every chat in your account to one ZIP whenever you want, without waiting for an email.</p>
+
+<h2>Common questions</h2>
+<details><summary>Is my export uploaded anywhere?</summary><p>No. The page reads and converts the file inside your browser tab, and the download is made on your computer. The only thing the page sends is an anonymous count that the converter was used, with no chat content. You can unplug from the internet after the page loads and it still works.</p></details><details><summary>Does it work with Gemini exports?</summary><p>Not yet. Gemini's history comes from Google Takeout as an activity file, not as conversations. See the <a href="/export-gemini-chats-to-markdown/">Gemini guide</a> for the ways to get Gemini chats out as Markdown.</p></details><details><summary>My account has thousands of chats. Will it cope?</summary><p>Usually, yes. Everything runs in memory, so a very large export can take a few seconds. If a huge ZIP won't open, unzip it on your computer and drop the <code>conversations.json</code> file instead.</p></details><details><summary>Can I convert just one chat?</summary><p>Convert the whole file, then pick the chat you want from the downloaded ZIP. For one chat at a time without the export, <a href="/export-single-chatgpt-conversation/">use Ferry on the open chat</a>.</p></details><details><summary>Why are my images missing?</summary><p>ChatGPT and Claude exports keep images and uploaded files outside the conversation text. The Markdown marks where an image was, and the image files themselves stay in your export folder.</p></details><details><summary>Is it free?</summary><p>Yes. No account, no limits, and no watermark in the files.</p></details>
+<p class="cta"><a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-install" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></p>
+<p class="related">More guides: <a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a> · <a href="/export-claude-to-markdown/">Export Claude to Markdown</a> · <a href="/back-up-ai-chats/">Back up ChatGPT, Claude and Gemini chats</a></p>
+</div></div></main>
+<footer class="foot">
+    <div class="wrap">
+    <div class="foot__close">
+      <h2 class="mega">Keep every chat you've ever had</h2>
+      <a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-close" target="_blank" rel="noopener">Add to Chrome, free</a>
+    </div>
+    <div class="foot__row">
+      <div><p class="foot__about">Ferry is a browser extension by Techcesories LLC, Georgia. Not affiliated with OpenAI, Anthropic or Google.</p></div>
+      <div><h3>Guides</h3><ul><li><a href="/conversations-json-to-markdown/">Free conversations.json converter</a></li><li><a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a></li><li><a href="/export-chatgpt-to-pdf/">Export ChatGPT to PDF</a></li><li><a href="/export-claude-to-markdown/">Export Claude to Markdown</a></li><li><a href="/export-claude-to-obsidian/">Export Claude to Obsidian</a></li><li><a href="/back-up-ai-chats/">Back up all your AI chats</a></li><li><a href="/guides/">All guides</a></li></ul></div>
+      <div><h3>Ferry</h3><ul><li><a href="/#crossing">How it works</a></li><li><a href="/#fares">Pricing</a></li><li><a href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao/reviews" target="_blank" rel="noopener" data-goatcounter-click="cta-review">Leave a review</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="mailto:contactus@techcesories.com">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li></ul></div>
+    </div>
+    <div class="foot__legal"><span>© 2026 Techcesories LLC · Photographs via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span><span>ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic. Gemini is a trademark of Google LLC.</span></div>
+  </div>
+</footer>
+<script src="/conversations-json-to-markdown/convert.js" defer></script>
+<script src="/conversations-json-to-markdown/ui.js" defer></script>
+<script src="/home.js" defer></script>
+<script data-goatcounter="https://techcesories.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -13,6 +13,12 @@ Why people use it: when switching AI assistants. Claude's import brings over a m
 - [Export Claude to Obsidian](https://ferry.techcesories.com/export-claude-to-obsidian/): copy and paste, Claude's data export, or one click into an Obsidian vault.
 - [Save ChatGPT and Claude to Notion](https://ferry.techcesories.com/chatgpt-claude-to-notion/): paste, Markdown import, or direct to a Notion page with an integration key.
 - [Export Gemini chats to Markdown](https://ferry.techcesories.com/export-gemini-chats-to-markdown/): Google Takeout (My Activity, Gemini Apps) and its limits, versus one-click export.
+- [Free conversations.json to Markdown converter](https://ferry.techcesories.com/conversations-json-to-markdown/): in-browser tool that turns a ChatGPT or Claude data export into one Markdown file per chat; nothing is uploaded.
+- [Export ChatGPT to PDF](https://ferry.techcesories.com/export-chatgpt-to-pdf/): print to PDF, copy into a document, or one-click PDF.
+- [Export a single ChatGPT conversation](https://ferry.techcesories.com/export-single-chatgpt-conversation/): ChatGPT only exports whole accounts; four ways to save one chat.
+- [Export Claude to Markdown](https://ferry.techcesories.com/export-claude-to-markdown/): copy replies, convert the official export, or one-click export.
+- [Back up ChatGPT, Claude and Gemini chats](https://ferry.techcesories.com/back-up-ai-chats/): the three official exports compared.
+- [All guides](https://ferry.techcesories.com/guides/)
 
 ## Policies
 - [Privacy Policy](https://ferry.techcesories.com/privacy/): local conversion, every permission explained, one licensing server that receives a random install ID (and an email only for Restore Pro).
