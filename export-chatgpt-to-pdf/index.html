@@ -19,11 +19,14 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to export a ChatGPT conversation to PDF", "description": "ChatGPT has no PDF button. Three ways to save a chat as a PDF: print, copy into a doc, or one click with Ferry. How to avoid cut-off code and tables.", "url": "https://ferry.techcesories.com/export-chatgpt-to-pdf/", "image": "https://ferry.techcesories.com/og.png", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}, "publisher": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ferry", "item": "https://ferry.techcesories.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://ferry.techcesories.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "ChatGPT to PDF", "item": "https://ferry.techcesories.com/export-chatgpt-to-pdf/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does ChatGPT have a built-in PDF export?", "acceptedAnswer": {"@type": "Answer", "text": "No. ChatGPT can share a chat as a link and export your whole account as a ZIP of JSON and HTML files, but it has no option to save one conversation as a PDF."}}, {"@type": "Question", "name": "Why does my printed ChatGPT PDF cut off code and tables?", "acceptedAnswer": {"@type": "Answer", "text": "The page is laid out for a screen, so wide code blocks and tables overflow the paper width when printed. Landscape and a smaller scale help. If it still breaks, save the chat as Markdown and make the PDF from that."}}, {"@type": "Question", "name": "Can I export a ChatGPT chat to PDF on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "On iPhone and Android you can usually print or share the chat page from the browser to save a PDF, with the same layout problems as desktop printing. Ferry runs in desktop Chrome, Edge, Brave and Arc."}}, {"@type": "Question", "name": "Is the PDF export in Ferry free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Single-chat export to Markdown, JSON and PDF is free with no limit. Free exports carry a small Ferry footer; Pro removes it."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to export a ChatGPT conversation to PDF with Ferry", "step": [{"@type": "HowToStep", "position": 1, "text": "Install Ferry from the Chrome Web Store. It also works in Edge, Brave and Arc."}, {"@type": "HowToStep", "position": 2, "text": "Open the ChatGPT conversation you want."}, {"@type": "HowToStep", "position": 3, "text": "Click the Ferry icon in the toolbar."}, {"@type": "HowToStep", "position": 4, "text": "Pick PDF. The file saves to your computer."}]}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://images.unsplash.com" />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
 <link rel="stylesheet" href="/site.css" />
 </head><body>
 <a class="skip" href="#top">Skip to content</a>
@@ -48,8 +51,9 @@
 <p class="crumb"><a href="/">Ferry</a> / <a href="/guides/">Guides</a> / ChatGPT to PDF</p>
 <h1>How to export a ChatGPT conversation to PDF</h1>
 <p class="updated">Published December 5, 2026</p>
-
-<p class="lead">ChatGPT has no "save as PDF" button. You can print the page to PDF from your browser, paste the chat into a document, or use an extension that builds the file for you. Printing is the quickest, but it is also where most broken PDFs come from: code that runs off the page, wide tables cut in half, and the sidebar or message box printed on top. Here is how each method works and when to use it.</p>
+<div class="quick"><p><b>Short answer:</b> ChatGPT has no PDF button. With Ferry, open the chat, click the Ferry icon and pick PDF. Without an extension, press Ctrl+P (Cmd+P on a Mac) and save as PDF.</p><a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-top" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></div>
+<p class="lead">There are three ways: print the page, paste it into a document, or use an extension.</p>
+<p>Printing needs nothing installed, but it often cuts off code and wide tables. Each method is below, with when to use it.</p>
 
 <h2>Method 1: print to PDF from your browser</h2>
 <ol>
@@ -61,7 +65,7 @@
 </ol>
 <p>Fine for a short chat you just want to keep. For long chats, code or tables, check the preview carefully before you save.</p>
 
-<h2>Method 2: copy into a document</h2>
+<h2>Method 2: paste into Google Docs or Word</h2>
 <p>Select the conversation, copy it, and paste it into Google Docs or Word, then download or save as PDF. You control the layout, but code loses its formatting, math turns into raw symbols, and long chats take a while to tidy.</p>
 
 <h2>Method 3: Ferry, one click (free)</h2>
@@ -73,7 +77,7 @@
 </ol>
 <p>Your prompts and the replies come out in order, and the free plan has no limit on single chats. It works for Claude chats too. The conversion happens in your browser, so the chat is never sent to us.</p>
 
-<h2>Want an editable copy too?</h2>
+<h2>Need a copy you can edit?</h2>
 <p>A PDF is good for sharing and printing, but hard to search or edit later. Save the same chat as Markdown as well (Ferry offers <code>.md</code> next to PDF), or <a href="/export-chatgpt-to-markdown/">see the Markdown guide</a>. If you already have a Markdown file, Obsidian's <b>Export to PDF</b> command and editors like VS Code with a Markdown PDF extension can also turn it into a clean PDF.</p>
 
 <h2>Which method should you use?</h2>

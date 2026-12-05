@@ -23,8 +23,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://images.unsplash.com" />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
 <link rel="stylesheet" href="/site.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to export Gemini chats to Markdown with Ferry", "step": [{"@type": "HowToStep", "position": 1, "text": "Install Ferry from the Chrome Web Store. It also works in Edge, Brave and Arc."}, {"@type": "HowToStep", "position": 2, "text": "Open a chat on gemini.google.com and click the Ferry icon."}, {"@type": "HowToStep", "position": 3, "text": "The first time, click Allow Gemini. Chrome asks you to approve access to gemini.google.com. You can remove it at any time in Chrome's extension settings."}, {"@type": "HowToStep", "position": 4, "text": "Pick an output: download .md, copy to the clipboard, or send it to Obsidian."}]}</script>
 </head><body>
 <a class="skip" href="#top">Skip to content</a>
 <div class="page-bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72" srcset="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=1400&q=72 1400w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72 2000w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2800&q=72 2800w" sizes="100vw" alt="" style="object-position:center" decoding="async"></div>
@@ -49,7 +52,9 @@
 <h1>How to export Gemini chats to Markdown</h1>
 <p class="updated">Published November 24, 2026</p>
 
-<p class="lead">Gemini makes it easy to bring chats <i>in</i>: it can import your ChatGPT and Claude history. Getting your own Gemini conversations <i>out</i> in a usable form is harder. Here is Google's official route through Takeout, where it falls short, and how to save a Gemini chat as Markdown in one click instead.</p>
+<div class="quick"><p><b>Short answer:</b> Google Takeout gives you Gemini activity records, not tidy chats. To save a Gemini chat as Markdown, open it and click the Ferry icon.</p><a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-top" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></div>
+<p class="lead">Gemini can import your ChatGPT and Claude history, but getting your own Gemini chats out is harder.</p>
+<p>Here is Google's Takeout route, where it falls short, and the one-click way.</p>
 
 <h2>Method 1: Google Takeout</h2>
 <p>Google Takeout is the official way to download your Gemini chats in bulk. There's one catch that trips up most people: your conversations are not under the item called "Gemini". That item only holds your Gems. Chats live under My Activity.</p>

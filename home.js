@@ -51,7 +51,7 @@
   }
   var board = $('.board');
   if (board) {
-    $$('[data-flap]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-flap')); $$('.flap', el).forEach(function (f) { f.setAttribute('aria-hidden', 'true'); }); });
+    $$('[data-flap]').forEach(function (el) { $$('.flap', el).forEach(function (f) { f.setAttribute('aria-hidden', 'true'); }); });
     var boarded = false;
     new IntersectionObserver(function (es) {
       if (es[0].isIntersecting && !boarded) { boarded = true; $$('[data-flap]').forEach(function (el, i) { flapRow(el, el.getAttribute('data-flap'), i * 160); }); }

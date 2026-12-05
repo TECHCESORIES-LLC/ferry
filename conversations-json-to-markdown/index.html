@@ -23,7 +23,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://images.unsplash.com" />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
 <link rel="stylesheet" href="/site.css" />
 </head><body>
 <a class="skip" href="#top">Skip to content</a>
@@ -49,7 +51,8 @@
 <h1>Convert conversations<wbr>.json to Markdown</h1>
 <p class="updated">Published December 5, 2026</p>
 
-<p class="lead">Got your ChatGPT or Claude data export and found a giant <code>conversations.json</code> instead of readable chats? Drop the ZIP or the JSON file below. You get one clean Markdown file per conversation, with code blocks, tables and math kept as they were. It runs entirely in your browser: the file is never uploaded.</p>
+<p class="lead">Drop your ChatGPT or Claude data export below. You get one Markdown file per chat, with code, tables and math kept.</p>
+<p>It runs in your browser, so the file never leaves your computer. No account, free.</p>
 
 <div class="tool" id="drop">
   <p class="tool__title">Drop your export ZIP or <code>conversations.json</code> here</p>
@@ -69,6 +72,7 @@
 </div>
 
 <h2>Step 1: get your export file</h2>
+<p>Don't have the export yet? Request it from ChatGPT or Claude. They email you a ZIP.</p>
 <h3>ChatGPT</h3>
 <ol>
 <li class="step">On chatgpt.com, click your profile picture, then <b>Settings</b> and <b>Data controls</b>.</li>
@@ -84,7 +88,7 @@
 <li class="step">Drop the ZIP above, or unzip it and drop <code>conversations.json</code>.</li>
 </ol>
 
-<h2>Step 2: what you get</h2>
+<h2>Step 2: what the Markdown looks like</h2>
 <p>Each conversation becomes its own <code>.md</code> file, named after the chat title, with an optional date in front so the files sort by time. A converted chat looks like this:</p>
 <pre class="code" data-lang="markdown"><code>---
 title: &quot;Memoized Fibonacci&quot;
@@ -110,7 +114,7 @@ def fib(n): return n if n &lt; 2 else fib(n-1) + fib(n-2)
 It grows like $\varphi^n/\sqrt{5}$.</code></pre>
 <p>The front matter works as Obsidian properties, so you can unzip the result straight into a vault and sort or query by source and date.</p>
 
-<h2>How the converter handles the tricky parts</h2>
+<h2>What happens to edits, code, images and math?</h2>
 <table>
 <tr><th>In the export</th><th>In your Markdown</th></tr>
 <tr><td>Edited prompts and regenerated replies (ChatGPT keeps every branch)</td><td>Only the version you last saw, in order</td></tr>
@@ -121,8 +125,9 @@ It grows like $\varphi^n/\sqrt{5}$.</code></pre>
 <tr><td>Tool output and Claude's thinking</td><td>Left out unless you tick the options above</td></tr>
 </table>
 
-<h2>Skip the wait next time</h2>
-<p>The official export is the only way to get your whole history without an extension, but it is slow and all or nothing. <a href="/">Ferry</a> exports the chat you have open, from ChatGPT, Claude or Gemini, as Markdown, JSON or PDF in one click, free. Ferry Pro exports every chat in your account to one ZIP whenever you want, without waiting for an email.</p>
+<h2>Want one chat now, without the email?</h2>
+<p>The official export is slow and all or nothing. <a href="/">Ferry</a> is a free Chrome extension that saves the chat you have open, from ChatGPT, Claude or Gemini, as Markdown, JSON or PDF in one click.</p>
+<p>Ferry Pro exports every chat in your account to one ZIP, any time, with no email to wait for.</p>
 
 <h2>Common questions</h2>
 <details><summary>Is my export uploaded anywhere?</summary><p>No. The page reads and converts the file inside your browser tab, and the download is made on your computer. The only thing the page sends is an anonymous count that the converter was used, with no chat content. You can unplug from the internet after the page loads and it still works.</p></details><details><summary>Does it work with Gemini exports?</summary><p>Not yet. Gemini's history comes from Google Takeout as an activity file, not as conversations. See the <a href="/export-gemini-chats-to-markdown/">Gemini guide</a> for the ways to get Gemini chats out as Markdown.</p></details><details><summary>My account has thousands of chats. Will it cope?</summary><p>Usually, yes. Everything runs in memory, so a very large export can take a few seconds. If a huge ZIP won't open, unzip it on your computer and drop the <code>conversations.json</code> file instead.</p></details><details><summary>Can I convert just one chat?</summary><p>Convert the whole file, then pick the chat you want from the downloaded ZIP. For one chat at a time without the export, <a href="/export-single-chatgpt-conversation/">use Ferry on the open chat</a>.</p></details><details><summary>Why are my images missing?</summary><p>ChatGPT and Claude exports keep images and uploaded files outside the conversation text. The Markdown marks where an image was, and the image files themselves stay in your export folder.</p></details><details><summary>Is it free?</summary><p>Yes. No account, no limits, and no watermark in the files.</p></details>

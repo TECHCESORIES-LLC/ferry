@@ -344,3 +344,9 @@ h2.mega,.mega{font-family:var(--mega);font-weight:800;font-stretch:125%;text-tra
 .guides span{display:block;font-size:15.5px;color:#b9cfcb;margin-top:4px}
 @media (max-width:520px){.hero__steps{flex-direction:column;gap:8px}.article .tool__list li{flex-direction:column;gap:2px}}
 .article h1{overflow-wrap:break-word}
+
+.article .quick{margin:20px 0 28px;padding:18px 20px;border:1px solid rgba(255,255,255,.16);border-left:4px solid var(--beacon);border-radius:12px;background:rgba(255,255,255,.05)}
+.article .quick p{margin:0 0 14px;font-size:18px;line-height:1.5;color:#e9f1ef}
+.article .quick p:last-child{margin:0}
+.article p{max-width:68ch}
+@media (max-width:600px){.article .quick{padding:14px 16px}.article .quick p{font-size:17px}.article .quick .btn{width:100%;justify-content:center}}

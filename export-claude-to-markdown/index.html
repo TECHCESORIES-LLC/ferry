@@ -19,11 +19,14 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to export Claude conversations to Markdown", "description": "Claude has no Markdown export. Three ways to save Claude chats as .md files: copy replies, convert the official export for free, or one click with Ferry.", "url": "https://ferry.techcesories.com/export-claude-to-markdown/", "image": "https://ferry.techcesories.com/og.png", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}, "publisher": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ferry", "item": "https://ferry.techcesories.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://ferry.techcesories.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Claude to Markdown", "item": "https://ferry.techcesories.com/export-claude-to-markdown/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Claude have an export to Markdown option?", "acceptedAnswer": {"@type": "Answer", "text": "No. Claude can copy single replies as Markdown and export your account as JSON, but it can't save a whole conversation as a Markdown file. Ferry or the converter on this site fill that gap."}}, {"@type": "Question", "name": "What format is the Claude data export?", "acceptedAnswer": {"@type": "Answer", "text": "A ZIP file. Your conversations are in conversations.json, with each chat's title, dates and messages."}}, {"@type": "Question", "name": "Are Claude artifacts included in the export?", "acceptedAnswer": {"@type": "Answer", "text": "Anthropic's help page says the export leaves out artifacts and uploaded files. Code that appears in the chat text itself is kept."}}, {"@type": "Question", "name": "Can I export Claude chats from the mobile app?", "acceptedAnswer": {"@type": "Answer", "text": "Not the account export: Claude only offers it on the web and desktop app. Ferry also runs on desktop browsers."}}, {"@type": "Question", "name": "Is my conversation sent to Ferry?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ferry and the converter both work inside your browser. The chat text never reaches our server."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to export Claude conversations to Markdown with Ferry", "step": [{"@type": "HowToStep", "position": 1, "text": "Install Ferry from the Chrome Web Store (Chrome, Edge, Brave or Arc)."}, {"@type": "HowToStep", "position": 2, "text": "Open the Claude chat and click the Ferry icon."}, {"@type": "HowToStep", "position": 3, "text": "Pick an output: download Markdown, copy it to the clipboard, or send it to Obsidian."}]}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://images.unsplash.com" />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
 <link rel="stylesheet" href="/site.css" />
 </head><body>
 <a class="skip" href="#top">Skip to content</a>
@@ -48,8 +51,9 @@
 <p class="crumb"><a href="/">Ferry</a> / <a href="/guides/">Guides</a> / Claude to Markdown</p>
 <h1>How to export Claude conversations to Markdown</h1>
 <p class="updated">Published December 5, 2026</p>
-
-<p class="lead">Claude can copy a single reply as Markdown and export your whole account as a ZIP of JSON. It has no option to save a full conversation, with your prompts, as a Markdown file. Here are three ways to get there, depending on whether you need one chat or all of them.</p>
+<div class="quick"><p><b>Short answer:</b> Open the Claude chat, click the Ferry icon and pick Markdown. For every chat at once, convert Claude's data export with our free converter.</p><a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-top" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></div>
+<p class="lead">Claude can copy one reply as Markdown, or export your whole account as JSON. It can't save a full chat as a Markdown file.</p>
+<p>Here are three ways to get one, depending on whether you need one chat or all of them.</p>
 
 <h2>Method 1: copy replies as Markdown</h2>
 <ol>

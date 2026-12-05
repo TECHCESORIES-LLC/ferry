@@ -23,8 +23,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://images.unsplash.com" />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
 <link rel="stylesheet" href="/site.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to save ChatGPT and Claude chats to Notion with Ferry", "step": [{"@type": "HowToStep", "position": 1, "text": "Go to notion.so/my-integrations and create a new internal integration for your workspace. Copy its secret."}, {"@type": "HowToStep", "position": 2, "text": "Open the Notion page where chats should go. In the … menu, choose Connections and add your integration, so it can write to that page."}, {"@type": "HowToStep", "position": 3, "text": "In Ferry's settings, paste the secret and choose the destination page."}]}</script>
 </head><body>
 <a class="skip" href="#top">Skip to content</a>
 <div class="page-bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72" srcset="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=1400&q=72 1400w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72 2000w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2800&q=72 2800w" sizes="100vw" alt="" style="object-position:center" decoding="async"></div>
@@ -49,7 +52,9 @@
 <h1>How to save ChatGPT and Claude chats to Notion</h1>
 <p class="updated">Published June 26, 2026 · Updated November 24, 2026</p>
 
-<p class="lead">Notion is where many people keep research and project notes, so it's a natural place for useful AI conversations. Pasting a long chat into Notion often turns code into plain text and tables into a mess. This guide shows the manual method, how to set up a Notion integration, and how Ferry Pro sends chats in as real Notion blocks.</p>
+<div class="quick"><p><b>Short answer:</b> Pasting a chat into Notion often breaks code and tables. Save the chat as Markdown and import it into Notion for free, or use Ferry Pro to send it straight to a Notion page.</p><a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-top" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></div>
+<p class="lead">Notion keeps code and tables intact only if the chat arrives as real Notion blocks.</p>
+<p>This guide covers pasting, importing Markdown, and sending chats with Ferry Pro.</p>
 
 
 <h2>Why keep AI chats in Notion at all?</h2>

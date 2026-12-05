@@ -23,7 +23,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://images.unsplash.com" />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
 <link rel="stylesheet" href="/site.css" />
 </head><body>
 <a class="skip" href="#top">Skip to content</a>
@@ -48,10 +50,11 @@
 <p class="crumb"><a href="/">Ferry</a> / <a href="/guides/">Guides</a> / Back up AI chats</p>
 <h1>How to back up your ChatGPT, Claude and Gemini chats</h1>
 <p class="updated">Published December 5, 2026</p>
+<div class="quick"><p><b>Short answer:</b> ChatGPT and Claude email you a ZIP from their settings, and Gemini uses Google Takeout. Then convert the ZIP to Markdown so you can read and search it.</p><a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-top" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></div>
+<p class="lead">Each assistant has a download option, but none gives you files you can read straight away.</p>
+<p>The table compares the three. The steps for each, and how to make the files readable, come after it.</p>
 
-<p class="lead">ChatGPT, Claude and Gemini all let you download your chat history, but each does it differently, and none gives you files you can read straight away. This page puts the three official exports side by side, then shows how to turn them into a backup you can actually search.</p>
-
-<h2>The official exports compared</h2>
+<h2>How do the three exports compare?</h2>
 <table>
 <tr><th></th><th>ChatGPT</th><th>Claude</th><th>Gemini</th></tr>
 <tr><td>Where</td><td>Settings, Data controls, Export data</td><td>Settings, Privacy, Export data</td><td>Google Takeout, My Activity, Gemini Apps</td></tr>
@@ -61,21 +64,21 @@
 <tr><td>Catches</td><td>Workspace (Business, Enterprise) accounts can't export it themselves</td><td>Not from the phone apps; leaves out artifacts and uploads</td><td>Gemini's own Export to Docs only saves one response</td></tr>
 </table>
 
-<h2>ChatGPT</h2>
+<h2>Back up ChatGPT</h2>
 <ol>
 <li class="step">On chatgpt.com, click your profile picture, then <b>Settings</b> and <b>Data controls</b>.</li>
 <li class="step">Click <b>Export data</b>, then <b>Confirm export</b>.</li>
 <li class="step">Download the ZIP from the email within 24 hours.</li>
 </ol>
 
-<h2>Claude</h2>
+<h2>Back up Claude</h2>
 <ol>
 <li class="step">On claude.ai or Claude Desktop, click your initials, then <b>Settings</b> and <b>Privacy</b>.</li>
 <li class="step">Click <b>Export data</b>.</li>
 <li class="step">Download the file from the email within 24 hours.</li>
 </ol>
 
-<h2>Gemini</h2>
+<h2>Back up Gemini</h2>
 <ol>
 <li class="step">Go to takeout.google.com, signed in with the account you use for Gemini, and click <b>Deselect all</b>.</li>
 <li class="step">Tick <b>My Activity</b>, click <b>All activity data included</b>, and keep only <b>Gemini Apps</b>.</li>
@@ -83,10 +86,11 @@
 </ol>
 <p>The <a href="/export-gemini-chats-to-markdown/">Gemini guide</a> has the full walkthrough and what the files look like.</p>
 
-<h2>Turn the backup into readable files</h2>
-<p>Raw exports are hard to search and impossible to read without a viewer. Drop the ChatGPT or Claude ZIP into the <a href="/conversations-json-to-markdown/">free converter</a> to get one Markdown file per chat, then keep them in a folder or an Obsidian vault where your computer's search can find them. Nothing is uploaded.</p>
+<h2>How do I make the backup readable?</h2>
+<p>Raw exports are hard to read without a viewer. Drop the ChatGPT or Claude ZIP into the <a href="/conversations-json-to-markdown/">free converter</a>. You get one Markdown file per chat, and nothing is uploaded.</p>
+<p>Keep the files in a folder or an Obsidian vault, where your computer's search can find them.</p>
 
-<h2>Keep it current</h2>
+<h2>How do I keep it up to date?</h2>
 <ul>
 <li><b>Set a reminder.</b> Request a fresh export every month or before you cancel a subscription, since each export is a snapshot.</li>
 <li><b>Keep the files private.</b> An export holds everything you ever typed. Store it like any other sensitive document, not in a shared folder.</li>
