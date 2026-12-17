@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add ChatGPT, Claude or Gemini Chats to NotebookLM | Ferry</title>
+<meta name="description" content="Use ChatGPT, Claude and Gemini chats as NotebookLM (now Gemini Notebook) sources. Which files it accepts, word and source limits, and the steps." />
+<link rel="canonical" href="https://ferry.techcesories.com/ai-chats-to-notebooklm/" />
+<meta name="theme-color" content="#051a1f" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ferry" />
+<meta property="og:title" content="Add ChatGPT, Claude or Gemini Chats to NotebookLM | Ferry" />
+<meta property="og:description" content="Use ChatGPT, Claude and Gemini chats as NotebookLM (now Gemini Notebook) sources. Which files it accepts, word and source limits, and the steps." />
+<meta property="og:url" content="https://ferry.techcesories.com/ai-chats-to-notebooklm/" />
+<meta property="og:image" content="https://ferry.techcesories.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Add ChatGPT, Claude or Gemini Chats to NotebookLM | Ferry" />
+<meta name="twitter:description" content="Use ChatGPT, Claude and Gemini chats as NotebookLM (now Gemini Notebook) sources. Which files it accepts, word and source limits, and the steps." />
+<meta name="twitter:image" content="https://ferry.techcesories.com/og.png" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Use ChatGPT, Claude and Gemini chats as NotebookLM sources", "description": "Use ChatGPT, Claude and Gemini chats as NotebookLM (now Gemini Notebook) sources. Which files it accepts, word and source limits, and the steps.", "url": "https://ferry.techcesories.com/ai-chats-to-notebooklm/", "image": "https://ferry.techcesories.com/og.png", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}, "publisher": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ferry", "item": "https://ferry.techcesories.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://ferry.techcesories.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "AI chats in NotebookLM", "item": "https://ferry.techcesories.com/ai-chats-to-notebooklm/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does NotebookLM accept Markdown files?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Google's sources help page lists Markdown (.md) alongside .txt, .docx, PDF, CSV and .pptx."}}, {"@type": "Question", "name": "How many chats can I add to one notebook?", "acceptedAnswer": {"@type": "Answer", "text": "As many sources as your plan allows: 50 on the free plan, 100 with Google AI Plus, 300 with Pro, and 500 or 600 with Ultra. Merging chats into one file lets you fit more."}}, {"@type": "Question", "name": "Is NotebookLM the same as Gemini Notebook?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Google renamed NotebookLM to Gemini Notebook on July 16, 2026, and says existing links keep working through redirects."}}, {"@type": "Question", "name": "Do sources update when I keep chatting?", "acceptedAnswer": {"@type": "Answer", "text": "No. An uploaded file is a copy. Export the chat again and replace the source, or keep the chat in a Google Doc added from Drive, which syncs."}}, {"@type": "Question", "name": "Does Ferry upload my chats to NotebookLM?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ferry saves the file to your computer, and you add it to NotebookLM yourself. Ferry doesn't send your conversations to us."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Add an AI chat to NotebookLM as a source", "step": [{"@type": "HowToStep", "position": 1, "text": "Open the chat in ChatGPT, Claude or Gemini, click the Ferry icon and choose Markdown."}, {"@type": "HowToStep", "position": 2, "text": "Open NotebookLM and open or create a notebook."}, {"@type": "HowToStep", "position": 3, "text": "Select Add sources and upload the .md file."}, {"@type": "HowToStep", "position": 4, "text": "Ask questions about the chat and check the cited passages."}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/site.css?v=1205b" />
+</head><body>
+<a class="skip" href="#top">Skip to content</a>
+<div class="page-bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72" srcset="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=1400&q=72 1400w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72 2000w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2800&q=72 2800w" sizes="100vw" alt="" style="object-position:center" decoding="async"></div>
+<header class="top" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Ferry home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f0a73a"/><path d="M7 19h18l-2.6 5.2a2 2 0 0 1-1.8 1.1H11.4a2 2 0 0 1-1.8-1.1z" fill="#0a1c1f"/><path d="M11 17V11h7l3 6z" fill="#0a1c1f"/><path d="M14 9V7h3v2" stroke="#0a1c1f" stroke-width="1.6" fill="none"/></svg>
+      Ferry
+    </a>
+    <nav aria-label="Main">
+      <a href="/#crossing">How it works</a>
+      <a href="/#try">Try it</a>
+      <a href="/#fares">Pricing</a>
+      <a href="/#questions">Questions</a>
+      <a href="/guides/">Guides</a>
+      <a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-nav" target="_blank" rel="noopener">Add to Chrome</a>
+    </nav>
+  </div>
+</header>
+<main id="top" class="article"><div class="wrap"><div class="sheet glass">
+<p class="crumb"><a href="/">Ferry</a> / <a href="/guides/">Guides</a> / AI chats in NotebookLM</p>
+<h1>Use ChatGPT, Claude and Gemini chats as NotebookLM sources</h1>
+<p class="updated">Published December 17, 2026</p>
+<div class="quick"><p><b>Short answer:</b> Export the chat as a Markdown file and add it as a source. NotebookLM, which Google renamed Gemini Notebook in July 2026, accepts .md, .txt, .docx and PDF uploads as well as pasted text, up to 500,000 words or 200 MB per source.</p><a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-top" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></div>
+<p class="lead">A long chat with ChatGPT, Claude or Gemini often holds research you want to question again later, next to your other notes and papers. NotebookLM is built for that, once the chat is in a form it can read.</p>
+<p>Google's help page on sources doesn't list ChatGPT or Claude share links as a source type, so this guide uses the two routes it does list: an uploaded file, and pasted text.</p>
+
+<h2>NotebookLM is now Gemini Notebook</h2>
+<p>Google renamed NotebookLM to Gemini Notebook on July 16, 2026. <a href="https://workspaceupdates.googleblog.com/2026/07/notebooklm-now-gemini-notebook.html" target="_blank" rel="noopener">Google's Workspace Updates post</a> says it stays a standalone product and that redirects keep existing shared notebooks and links working. Google's help pages now use the new name. It's the same tool, so everything below applies under either name.</p>
+
+<h2>What it accepts</h2>
+<p>From <a href="https://support.google.com/gemininotebook/answer/16215270?hl=en" target="_blank" rel="noopener">Google's sources help page</a>, its <a href="https://support.google.com/notebooklm/answer/16269187?hl=en" target="_blank" rel="noopener">FAQ</a> and its <a href="https://support.google.com/notebooklm/answer/16213268" target="_blank" rel="noopener">plan limits page</a>, as of December 17, 2026. Google labels the plan limits as subject to change.</p>
+<table>
+<tr><th>Limit</th><th>What Google says</th></tr>
+<tr><td>Document uploads</td><td>Word (.docx), text (.txt), Markdown (.md), PDF, CSV and PowerPoint (.pptx)</td></tr>
+<tr><td>Pasted text</td><td>Yes, as a new source you can title</td></tr>
+<tr><td>Size per source</td><td>Up to 500,000 words, or 200 MB for an uploaded file</td></tr>
+<tr><td>Sources per notebook (not counting notes)</td><td>50 free; 100 with Google AI Plus; 300 with Pro; 500 or 600 with Ultra</td></tr>
+</table>
+<p>Markdown is on the list, so you don't need to convert a chat to .txt or PDF first.</p>
+
+<h2>Which format to export</h2>
+<p><b>Markdown</b> is the best fit. It is plain text, it keeps headings that mark each turn, and code stays as code. <b>PDF</b> works too, but it is a print layout, and Google notes that a source may look different in its viewer than the original file. <b>Pasted text</b> is fine for a short chat or one part of a long one.</p>
+
+<h2>Steps</h2>
+<ol>
+<li class="step"><b>Export the chat.</b> With Ferry installed, open the chat in ChatGPT, Claude or Gemini, click the Ferry icon and choose <b>Markdown</b>. It's free. (For Gemini, switch Gemini on once in Ferry's popup.)</li>
+<li class="step"><b>Open NotebookLM</b> and open a notebook you own, or create a new one.</li>
+<li class="step"><b>Select Add sources</b> and upload the .md file.</li>
+<li class="step"><b>Ask your first question</b>, such as "List every decision in this chat and the reason given for it." Answers cite the passages they come from.</li>
+</ol>
+
+<h2>The copy and paste route</h2>
+<p>No extension needed: select the conversation on the page, copy it, and in Add sources choose the pasted text option. Give it a title that names the chat and date, because "Pasted text" is hard to tell apart later. Long chats are slow to select this way, and formatting can get lost. Ferry's free clipboard option puts the chat on your clipboard as Markdown, which pastes cleanly.</p>
+
+<h2>One chat per source, or several in one?</h2>
+<ul>
+<li><b>One chat per source</b> keeps citations clear: each answer points to a named chat, and you can remove one chat without touching the rest. It uses a source slot per chat, and the free plan has 50.</li>
+<li><b>Several chats in one file</b> saves slots. Keep each file well under 500,000 words. Ferry Pro's <b>Context Packs</b> merge the chats you choose into one file for this.</li>
+<li><b>Your whole history</b> is usually too much for one notebook. Pick the chats that matter. Ferry Pro exports your full history to one ZIP of files, and the free <a href="/conversations-json-to-markdown/">conversations.json converter</a> turns an official ChatGPT or Claude export into one Markdown file per chat or one combined file.</li>
+</ul>
+
+<h2>Keeping sources up to date</h2>
+<p>Google describes a source as a copy, or an auto-synced version for files from Google Drive. An uploaded .md file doesn't change when you keep talking in the original chat, so export it again and replace the source. If you'd rather edit in one place, paste the chat into a Google Doc and add that Doc from Drive. Google says Drive sources sync every few minutes, so your edits to the Doc carry over.</p>
+
+<h2>What doesn't come across</h2>
+<p>Ferry exports text. Images in a chat become a placeholder, so upload any image that matters as its own source; Google lists common image formats as supported. Google's page also lists Gemini chats as a source type, tied to using notebooks inside the Gemini app. For ChatGPT and Claude, a file or pasted text is the way in.</p>
+<h2>Common questions</h2>
+<details><summary>Does NotebookLM accept Markdown files?</summary><p>Yes. Google's sources help page lists Markdown (.md) alongside .txt, .docx, PDF, CSV and .pptx.</p></details><details><summary>How many chats can I add to one notebook?</summary><p>As many sources as your plan allows: 50 on the free plan, 100 with Google AI Plus, 300 with Pro, and 500 or 600 with Ultra. Merging chats into one file lets you fit more.</p></details><details><summary>Is NotebookLM the same as Gemini Notebook?</summary><p>Yes. Google renamed NotebookLM to Gemini Notebook on July 16, 2026, and says existing links keep working through redirects.</p></details><details><summary>Do sources update when I keep chatting?</summary><p>No. An uploaded file is a copy. Export the chat again and replace the source, or keep the chat in a Google Doc added from Drive, which syncs.</p></details><details><summary>Does Ferry upload my chats to NotebookLM?</summary><p>No. Ferry saves the file to your computer, and you add it to NotebookLM yourself. Ferry doesn't send your conversations to us.</p></details>
+<p class="cta"><a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-install" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></p>
+<p class="related">More guides: <a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a> · <a href="/export-gemini-chats-to-markdown/">Export Gemini chats to Markdown</a> · <a href="/conversations-json-to-markdown/">Free conversations.json converter</a></p>
+</div></div></main>
+<footer class="foot">
+    <div class="wrap">
+    <div class="foot__close">
+      <h2 class="mega">Keep every chat you've ever had</h2>
+      <a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-close" target="_blank" rel="noopener">Add to Chrome, free</a>
+    </div>
+    <div class="foot__row">
+      <div><p class="foot__about">Ferry is a browser extension by Techcesories LLC, Georgia. Not affiliated with OpenAI, Anthropic or Google.</p></div>
+      <div><h3>Guides</h3><ul><li><a href="/conversations-json-to-markdown/">Free conversations.json converter</a></li><li><a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a></li><li><a href="/export-chatgpt-to-pdf/">Export ChatGPT to PDF</a></li><li><a href="/export-claude-to-markdown/">Export Claude to Markdown</a></li><li><a href="/export-claude-to-obsidian/">Export Claude to Obsidian</a></li><li><a href="/back-up-ai-chats/">Back up all your AI chats</a></li><li><a href="/move-chatgpt-chats-to-claude/">Move ChatGPT chats to Claude</a></li><li><a href="/chatgpt-export-not-working/">ChatGPT export not working</a></li><li><a href="/best-ai-chat-export-extensions/">Compare export extensions</a></li><li><a href="/guides/">All guides</a></li></ul></div>
+      <div><h3>Ferry</h3><ul><li><a href="/#crossing">How it works</a></li><li><a href="/#fares">Pricing</a></li><li><a href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao/reviews" target="_blank" rel="noopener" data-goatcounter-click="cta-review">Leave a review</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="mailto:contactus@techcesories.com">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li></ul></div>
+    </div>
+    <div class="foot__legal"><span>© 2026 Techcesories LLC · Photographs via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span><span>ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic. Gemini is a trademark of Google LLC.</span></div>
+  </div>
+</footer>
+<script src="/home.js?v=1205b" defer></script>
+<script data-goatcounter="https://techcesories.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

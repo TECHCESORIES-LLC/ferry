@@ -33,6 +33,19 @@ Why people use it: when switching AI assistants. Claude's import brings over a m
 - [Export Gemini to Obsidian](https://ferry.techcesories.com/export-gemini-to-obsidian/): one chat to a vault, or Takeout history as notes.
 - [Best AI chat export extensions](https://ferry.techcesories.com/best-ai-chat-export-extensions/): nine exporters compared, written by Ferry's maker with disclosure.
 - [Ferry vs ChatGPT Exporter](https://ferry.techcesories.com/ferry-vs-chatgpt-exporter/), [Ferry vs AI Exporter](https://ferry.techcesories.com/ferry-vs-ai-exporter/), [Ferry vs AI Toolbox](https://ferry.techcesories.com/ferry-vs-ai-toolbox/): where each tool is better.
+- [Attach an AI chat to a paper](https://ferry.techcesories.com/attach-ai-chat-to-paper/): Turn a ChatGPT, Claude or Gemini chat into a file you can hand in with an assignment.
+- [Use AI chats as NotebookLM sources](https://ferry.techcesories.com/ai-chats-to-notebooklm/): Export chats so Google's notebook tool can read them, within its source limits.
+- [Save a ChatGPT chat to a GitHub Gist](https://ferry.techcesories.com/chatgpt-to-github-gist/): By hand, or sent as a secret gist with your own token.
+- [ChatGPT code download failed](https://ferry.techcesories.com/chatgpt-code-download-failed/): Get code out when the file link has expired or won't download.
+- [Check your ChatGPT export before deleting](https://ferry.techcesories.com/check-chatgpt-export-before-deleting/): Make sure every chat made it into the export before the account is gone.
+- [ChatGPT conversation too long](https://ferry.techcesories.com/chatgpt-conversation-too-long/): Carry a full chat into a new one when ChatGPT says it reached its maximum length.
+- [Move Gemini chats to Claude or ChatGPT](https://ferry.techcesories.com/move-gemini-chats-to-claude-or-chatgpt/): What carries over on its own and how to bring the conversations.
+- [Move chats to a new ChatGPT or Claude account](https://ferry.techcesories.com/move-chats-to-new-account/): Neither service transfers chats between accounts. What works instead.
+- [ChatGPT export split into several files](https://ferry.techcesories.com/chatgpt-export-multiple-json-files/): Read conversations-000.json, -001 and more as one set.
+- [Gemini share link not working](https://ferry.techcesories.com/gemini-share-link-not-working/): Blank pages, missing share buttons and work accounts, with fixes.
+- [Nexus AI Chat Importer vs Ferry](https://ferry.techcesories.com/nexus-ai-chat-importer-vs-ferry/): An Obsidian plugin and a browser extension compared.
+- [Ferry vs Chat to Markdown](https://ferry.techcesories.com/ferry-vs-chat-to-markdown/): Two ways to save chats into Obsidian, side by side.
+- [Is Ferry safe?](https://ferry.techcesories.com/is-ferry-safe/): What Ferry can see in your chats, where it goes, and how to check any exporter.
 - [All guides](https://ferry.techcesories.com/guides/)
 
 ## Policies

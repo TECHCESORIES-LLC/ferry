@@ -55,8 +55,8 @@
 <p>It runs in your browser, so the file never leaves your computer. No account, free.</p>
 
 <div class="tool" id="drop">
-  <p class="tool__title">Drop your export ZIP, <code>conversations.json</code> or Gemini <code>MyActivity.json</code> here</p>
-  <p class="tool__pick"><input type="file" id="file" class="vh" accept=".zip,.json,application/json,application/zip"><label for="file" class="btn btn--ghost btn--sm">Choose a file</label></p>
+  <p class="tool__title">Drop your export ZIPs, <code>conversations.json</code> files or Gemini <code>MyActivity.json</code> here</p>
+  <p class="tool__pick"><input type="file" id="file" class="vh" multiple accept=".zip,.json,application/json,application/zip"><label for="file" class="btn btn--ghost btn--sm">Choose files</label></p>
   <fieldset class="tool__opts"><legend class="vh">Options</legend>
     <label><input type="checkbox" id="o-fm" checked> Front matter (title, dates, link)</label>
     <label><input type="checkbox" id="o-date" checked> Date at the start of each file name</label>
@@ -78,7 +78,7 @@
 <li class="step">On chatgpt.com, click your profile picture, then <b>Settings</b> and <b>Data controls</b>.</li>
 <li class="step">Click <b>Export data</b>, then <b>Confirm export</b>.</li>
 <li class="step">Open the email from OpenAI and click <b>Download data export</b>. OpenAI says it can take up to 7 days, and the link expires 24 hours after it arrives.</li>
-<li class="step">Drop the downloaded ZIP above. Large accounts split chats across files like <code>conversations-000.json</code>; the converter reads all of them.</li>
+<li class="step">Drop the downloaded ZIP above. Large accounts split chats across files like <code>conversations-000.json</code>; the converter reads all of them. If your export came as several ZIPs or loose JSON files, select them all at once. See <a href="/chatgpt-export-multiple-json-files/">export split into several files</a>.</li>
 </ol>
 <h3>Claude</h3>
 <ol>
@@ -141,7 +141,7 @@ It grows like $\varphi^n/\sqrt{5}$.</code></pre>
 <h2>Common questions</h2>
 <details><summary>Is my export uploaded anywhere?</summary><p>No. The page reads and converts the file inside your browser tab, and the download is made on your computer. The only thing the page sends is an anonymous count that the converter was used, with no chat content. You can unplug from the internet after the page loads and it still works.</p></details><details><summary>Does it work with Gemini exports?</summary><p>Yes. Export Gemini Apps activity from Google Takeout with the format set to JSON (steps above), then drop the ZIP or <code>MyActivity.json</code>. Takeout stores each prompt and reply as one activity record, so the converter groups them into chats by the chat link when Takeout includes it, and by day when it does not. For whole Gemini chats with no Takeout wait, see the <a href="/export-gemini-chats-to-markdown/">Gemini to Markdown guide</a>.</p></details><details><summary>My account has thousands of chats. Will it cope?</summary><p>Usually, yes. Everything runs in memory, so a very large export can take a few seconds. If a huge ZIP won't open, unzip it on your computer and drop the <code>conversations.json</code> file instead.</p></details><details><summary>Can I convert just one chat?</summary><p>Convert the whole file, then pick the chat you want from the downloaded ZIP. For one chat at a time without the export, <a href="/export-single-chatgpt-conversation/">use Ferry on the open chat</a>.</p></details><details><summary>Why are my images missing?</summary><p>ChatGPT and Claude exports keep images and uploaded files outside the conversation text. The Markdown marks where an image was, and the image files themselves stay in your export folder.</p></details><details><summary>Is it free?</summary><p>Yes. No account, no limits, and no watermark in the files.</p></details>
 <p class="cta"><a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-install" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></p>
-<p class="related">More guides: <a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a> · <a href="/export-claude-to-markdown/">Export Claude to Markdown</a> · <a href="/back-up-ai-chats/">Back up ChatGPT, Claude and Gemini chats</a> · <a href="/chatgpt-export-not-working/">ChatGPT export not working</a> · <a href="/move-chatgpt-chats-to-claude/">Move ChatGPT chats to Claude</a> · <a href="/gemini-takeout-to-markdown/">Gemini Takeout to Markdown</a></p>
+<p class="related">More guides: <a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a> · <a href="/export-claude-to-markdown/">Export Claude to Markdown</a> · <a href="/back-up-ai-chats/">Back up ChatGPT, Claude and Gemini chats</a> · <a href="/chatgpt-export-not-working/">ChatGPT export not working</a> · <a href="/move-chatgpt-chats-to-claude/">Move ChatGPT chats to Claude</a> · <a href="/gemini-takeout-to-markdown/">Gemini Takeout to Markdown</a> · <a href="/chatgpt-export-multiple-json-files/">Export split into several files</a></p>
 </div></div></main>
 <footer class="foot">
     <div class="wrap">
@@ -158,8 +158,8 @@ It grows like $\varphi^n/\sqrt{5}$.</code></pre>
     <div class="foot__legal"><span>© 2026 Techcesories LLC · Photographs via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span><span>ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic. Gemini is a trademark of Google LLC.</span></div>
   </div>
 </footer>
-<script src="/conversations-json-to-markdown/convert.js" defer></script>
-<script src="/conversations-json-to-markdown/ui.js" defer></script>
+<script src="/conversations-json-to-markdown/convert.js?v=1217m" defer></script>
+<script src="/conversations-json-to-markdown/ui.js?v=1217m" defer></script>
 <script src="/home.js?v=1205b" defer></script>
 <script data-goatcounter="https://techcesories.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

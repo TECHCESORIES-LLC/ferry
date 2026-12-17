@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT Export Split into Multiple JSON Files: How to Open | Ferry</title>
+<meta name="description" content="Large ChatGPT exports split chats into conversations-000.json, -001 and more, sometimes across several ZIPs. What each file is and how to read them as one set." />
+<link rel="canonical" href="https://ferry.techcesories.com/chatgpt-export-multiple-json-files/" />
+<meta name="theme-color" content="#051a1f" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ferry" />
+<meta property="og:title" content="ChatGPT Export Split into Multiple JSON Files: How to Open | Ferry" />
+<meta property="og:description" content="Large ChatGPT exports split chats into conversations-000.json, -001 and more, sometimes across several ZIPs. What each file is and how to read them as one set." />
+<meta property="og:url" content="https://ferry.techcesories.com/chatgpt-export-multiple-json-files/" />
+<meta property="og:image" content="https://ferry.techcesories.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ChatGPT Export Split into Multiple JSON Files: How to Open | Ferry" />
+<meta name="twitter:description" content="Large ChatGPT exports split chats into conversations-000.json, -001 and more, sometimes across several ZIPs. What each file is and how to read them as one set." />
+<meta name="twitter:image" content="https://ferry.techcesories.com/og.png" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ChatGPT export split into several JSON files: how to open them", "description": "Large ChatGPT exports split chats into conversations-000.json, -001 and more, sometimes across several ZIPs. What each file is and how to read them as one set.", "url": "https://ferry.techcesories.com/chatgpt-export-multiple-json-files/", "image": "https://ferry.techcesories.com/og.png", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}, "publisher": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ferry", "item": "https://ferry.techcesories.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://ferry.techcesories.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Export split into several files", "item": "https://ferry.techcesories.com/chatgpt-export-multiple-json-files/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are chats missing when the export is split?", "acceptedAnswer": {"@type": "Answer", "text": "No. The same data is spread across numbered files. Read all of them together to get every chat."}}, {"@type": "Question", "name": "Do I need every file?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each numbered file holds different conversations."}}, {"@type": "Question", "name": "What is chat.html?", "acceptedAnswer": {"@type": "Answer", "text": "A single web page with your chats. On large accounts it can be too big to open smoothly, so the JSON files are easier to work with."}}, {"@type": "Question", "name": "Can the converter read several ZIPs at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Select them all together and it merges the chats and skips duplicates."}}, {"@type": "Question", "name": "Is my export uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The converter reads the files inside your browser tab. It only sends an anonymous count that it was used."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Read a split ChatGPT export as one set of chats", "step": [{"@type": "HowToStep", "position": 1, "text": "Open Ferry's free conversations.json to Markdown converter."}, {"@type": "HowToStep", "position": 2, "text": "Select every export ZIP or conversations JSON file at once."}, {"@type": "HowToStep", "position": 3, "text": "Let the converter merge them and skip duplicates."}, {"@type": "HowToStep", "position": 4, "text": "Download one Markdown file per chat as a ZIP."}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/site.css?v=1205b" />
+</head><body>
+<a class="skip" href="#top">Skip to content</a>
+<div class="page-bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72" srcset="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=1400&q=72 1400w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72 2000w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2800&q=72 2800w" sizes="100vw" alt="" style="object-position:center" decoding="async"></div>
+<header class="top" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Ferry home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f0a73a"/><path d="M7 19h18l-2.6 5.2a2 2 0 0 1-1.8 1.1H11.4a2 2 0 0 1-1.8-1.1z" fill="#0a1c1f"/><path d="M11 17V11h7l3 6z" fill="#0a1c1f"/><path d="M14 9V7h3v2" stroke="#0a1c1f" stroke-width="1.6" fill="none"/></svg>
+      Ferry
+    </a>
+    <nav aria-label="Main">
+      <a href="/#crossing">How it works</a>
+      <a href="/#try">Try it</a>
+      <a href="/#fares">Pricing</a>
+      <a href="/#questions">Questions</a>
+      <a href="/guides/">Guides</a>
+      <a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-nav" target="_blank" rel="noopener">Add to Chrome</a>
+    </nav>
+  </div>
+</header>
+<main id="top" class="article"><div class="wrap"><div class="sheet glass">
+<p class="crumb"><a href="/">Ferry</a> / <a href="/guides/">Guides</a> / Export split into several files</p>
+<h1>ChatGPT export split into several JSON files: how to open them</h1>
+<p class="updated">Published December 17, 2026</p>
+<div class="quick"><p><b>Short answer:</b> Large ChatGPT exports spread your chats across numbered files. Nothing is missing. Select every ZIP or JSON file in our free converter at once, and it reads them together and skips duplicates.</p><a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-top" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></div>
+<p class="lead">You expected one <code>conversations.json</code> and got <code>conversations-000.json</code>, <code>conversations-001.json</code> and more. Most guides and scripts only look for the single file, so they stop working.</p>
+
+<h2>Why the export is split</h2>
+<p>When a history is large, ChatGPT spreads the conversations across numbered files. Smaller accounts still get one <code>conversations.json</code>, and you can't choose which you get. Each numbered file holds different chats, so you need all of them. Some large exports also arrive as several ZIP parts.</p>
+
+<table>
+<tr><th>File</th><th>What it is</th></tr>
+<tr><td><code>conversations-000.json</code>, <code>-001</code> and on</td><td>Your chats, as data. Each file is a list of conversations.</td></tr>
+<tr><td><code>conversations.json</code></td><td>The same thing for smaller accounts, in one file.</td></tr>
+<tr><td><code>chat.html</code></td><td>A single web page of your chats. On a big account it can be too large to open comfortably.</td></tr>
+<tr><td>Other files</td><td>Account details, and images or files from your chats, depending on what you used.</td></tr>
+</table>
+
+<h2>Read every file at once, free</h2>
+<ol>
+<li class="step">Open the <a href="/conversations-json-to-markdown/">conversations.json to Markdown converter</a>.</li>
+<li class="step">Click <b>Choose files</b> and select every export ZIP, or every <code>conversations</code> JSON file, at once. Hold Ctrl (Cmd on a Mac) to pick several.</li>
+<li class="step">The converter merges them, drops duplicate chats and lists every conversation it found.</li>
+<li class="step">Download one ZIP with a Markdown file per chat, or one combined file.</li>
+</ol>
+<p>Everything runs in your browser tab. The files aren't uploaded.</p>
+
+<h2>If you use your own script</h2>
+<p>Read every file whose name starts with <code>conversations</code>, not only <code>conversations.json</code>, and key chats by their ID so a chat that appears twice is kept once:</p>
+<pre class="code" data-lang="python"><code>import glob, json
+
+chats = {}
+for path in sorted(glob.glob("export/**/conversations*.json", recursive=True)):
+    with open(path, encoding="utf-8") as f:
+        for chat in json.load(f):
+            chats[chat.get("conversation_id") or chat.get("id")] = chat
+
+print(len(chats), "chats")</code></pre>
+
+<h2>Troubleshooting</h2>
+<ul>
+<li><b>A huge ZIP won't open in the converter.</b> Unzip it on your computer, then select all the <code>conversations</code> JSON files instead.</li>
+<li><b>Chats seem to be missing.</b> Check that you downloaded every ZIP part. The download link expires 24 hours after the email arrives, so request a new export if a part failed.</li>
+<li><b>A chat shows only part of what you remember.</b> ChatGPT keeps edited messages as branches. The converter follows the branch you last viewed.</li>
+<li><b>The export never came.</b> See <a href="/chatgpt-export-not-working/">ChatGPT export not working</a>.</li>
+</ul>
+
+<h2>Skip the export for the chats you need now</h2>
+<p>Ferry saves the ChatGPT, Claude or Gemini chat you have open as Markdown, PDF or JSON in one click, free. Ferry Pro exports your whole history to one ZIP without waiting for an email.</p>
+<h2>Common questions</h2>
+<details><summary>Are chats missing when the export is split?</summary><p>No. The same data is spread across numbered files. Read all of them together to get every chat.</p></details><details><summary>Do I need every file?</summary><p>Yes. Each numbered file holds different conversations.</p></details><details><summary>What is chat.html?</summary><p>A single web page with your chats. On large accounts it can be too big to open smoothly, so the JSON files are easier to work with.</p></details><details><summary>Can the converter read several ZIPs at once?</summary><p>Yes. Select them all together and it merges the chats and skips duplicates.</p></details><details><summary>Is my export uploaded anywhere?</summary><p>No. The converter reads the files inside your browser tab. It only sends an anonymous count that it was used.</p></details>
+<p class="cta"><a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-install" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></p>
+<p class="related">More guides: <a href="/conversations-json-to-markdown/">Free conversations.json converter</a> · <a href="/chatgpt-export-not-working/">ChatGPT export not working</a> · <a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a></p>
+</div></div></main>
+<footer class="foot">
+    <div class="wrap">
+    <div class="foot__close">
+      <h2 class="mega">Keep every chat you've ever had</h2>
+      <a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-close" target="_blank" rel="noopener">Add to Chrome, free</a>
+    </div>
+    <div class="foot__row">
+      <div><p class="foot__about">Ferry is a browser extension by Techcesories LLC, Georgia. Not affiliated with OpenAI, Anthropic or Google.</p></div>
+      <div><h3>Guides</h3><ul><li><a href="/conversations-json-to-markdown/">Free conversations.json converter</a></li><li><a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a></li><li><a href="/export-chatgpt-to-pdf/">Export ChatGPT to PDF</a></li><li><a href="/export-claude-to-markdown/">Export Claude to Markdown</a></li><li><a href="/export-claude-to-obsidian/">Export Claude to Obsidian</a></li><li><a href="/back-up-ai-chats/">Back up all your AI chats</a></li><li><a href="/move-chatgpt-chats-to-claude/">Move ChatGPT chats to Claude</a></li><li><a href="/chatgpt-export-not-working/">ChatGPT export not working</a></li><li><a href="/best-ai-chat-export-extensions/">Compare export extensions</a></li><li><a href="/guides/">All guides</a></li></ul></div>
+      <div><h3>Ferry</h3><ul><li><a href="/#crossing">How it works</a></li><li><a href="/#fares">Pricing</a></li><li><a href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao/reviews" target="_blank" rel="noopener" data-goatcounter-click="cta-review">Leave a review</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="mailto:contactus@techcesories.com">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li></ul></div>
+    </div>
+    <div class="foot__legal"><span>© 2026 Techcesories LLC · Photographs via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span><span>ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic. Gemini is a trademark of Google LLC.</span></div>
+  </div>
+</footer>
+<script src="/home.js?v=1205b" defer></script>
+<script data-goatcounter="https://techcesories.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

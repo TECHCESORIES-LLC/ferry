@@ -27,24 +27,34 @@
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  async function handle(file) {
-    if (!file) return;
+  async function handle(fileList) {
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return;
     result.hidden = true; current = null;
-    say('Reading ' + file.name + '…');
+    say('Reading ' + (files.length === 1 ? files[0].name : files.length + ' files') + '…');
     try {
-      var texts;
-      if (/\.html?$/i.test(file.name)) throw new Error('That is the HTML version of Google Takeout. Export again with the format set to JSON, then choose MyActivity.json from the Gemini Apps folder.');
-      if (/\.zip$/i.test(file.name)) {
-        texts = await C.readZipConversations(await file.arrayBuffer());
-        if (!texts.length) throw new Error('No conversations.json (ChatGPT, Claude) or Gemini Apps MyActivity.json inside that ZIP.');
-      } else {
-        texts = [{ name: file.name, text: await file.text() }];
+      var texts = [];
+      for (var i = 0; i < files.length; i++) {
+        var file = files[i];
+        if (/\.html?$/i.test(file.name)) throw new Error('That is the HTML version of Google Takeout. Export again with the format set to JSON, then choose MyActivity.json from the Gemini Apps folder.');
+        if (/\.zip$/i.test(file.name)) {
+          var got = await C.readZipConversations(await file.arrayBuffer());
+          if (!got.length && files.length === 1) throw new Error('No conversations.json (ChatGPT, Claude) or Gemini Apps MyActivity.json inside that ZIP.');
+          texts = texts.concat(got);
+        } else {
+          texts.push({ name: file.name, text: await file.text() });
+        }
       }
-      var all = [];
+      if (!texts.length) throw new Error('No conversations.json (ChatGPT, Claude) or Gemini Apps MyActivity.json inside those files.');
+      var all = [], seen = {};
       texts.forEach(function (t) {
         var data = JSON.parse(t.text);
-        if (!Array.isArray(data)) throw new Error('That file is JSON, but not a list of conversations.');
-        all = all.concat(data);
+        if (!Array.isArray(data)) throw new Error((files.length > 1 ? t.name + ' is' : 'That file is') + ' JSON, but not a list of conversations.');
+        data.forEach(function (c) {
+          var id = c && (c.conversation_id || c.id || c.uuid || (c.create_time ? (c.title || '') + '|' + c.create_time : ''));
+          if (id) { if (seen[id]) return; seen[id] = 1; }
+          all.push(c);
+        });
       });
       run(all);
     } catch (e) {
@@ -79,9 +89,9 @@
     var text = current.res.files.map(function (f) { return f.text; }).join('\n\n---\n\n');
     save(new Blob([text], { type: 'text/markdown' }), current.res.kind + '-chats.md');
   });
-  input.addEventListener('change', function () { handle(input.files[0]); });
+  input.addEventListener('change', function () { handle(input.files); });
   ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
   ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
-  drop.addEventListener('drop', function (e) { handle(e.dataTransfer.files[0]); });
+  drop.addEventListener('drop', function (e) { handle(e.dataTransfer.files); });
   if (!('DecompressionStream' in window)) document.getElementById('zipnote').hidden = false;
 })();

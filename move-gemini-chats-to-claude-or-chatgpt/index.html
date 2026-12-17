@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move Gemini Chats to Claude or ChatGPT | Ferry</title>
+<meta name="description" content="Neither Claude nor ChatGPT imports Gemini conversations. What does carry over, how to bring the chats you need as Markdown files, and how the two differ." />
+<link rel="canonical" href="https://ferry.techcesories.com/move-gemini-chats-to-claude-or-chatgpt/" />
+<meta name="theme-color" content="#051a1f" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ferry" />
+<meta property="og:title" content="Move Gemini Chats to Claude or ChatGPT | Ferry" />
+<meta property="og:description" content="Neither Claude nor ChatGPT imports Gemini conversations. What does carry over, how to bring the chats you need as Markdown files, and how the two differ." />
+<meta property="og:url" content="https://ferry.techcesories.com/move-gemini-chats-to-claude-or-chatgpt/" />
+<meta property="og:image" content="https://ferry.techcesories.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Move Gemini Chats to Claude or ChatGPT | Ferry" />
+<meta name="twitter:description" content="Neither Claude nor ChatGPT imports Gemini conversations. What does carry over, how to bring the chats you need as Markdown files, and how the two differ." />
+<meta name="twitter:image" content="https://ferry.techcesories.com/og.png" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to move your Gemini chats to Claude or ChatGPT", "description": "Neither Claude nor ChatGPT imports Gemini conversations. What does carry over, how to bring the chats you need as Markdown files, and how the two differ.", "url": "https://ferry.techcesories.com/move-gemini-chats-to-claude-or-chatgpt/", "image": "https://ferry.techcesories.com/og.png", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}, "publisher": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ferry", "item": "https://ferry.techcesories.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://ferry.techcesories.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Gemini to Claude or ChatGPT", "item": "https://ferry.techcesories.com/move-gemini-chats-to-claude-or-chatgpt/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Claude import my Gemini conversations?", "acceptedAnswer": {"@type": "Answer", "text": "No. Claude's import brings memory, a summary of what an assistant knows about you, not conversations. Upload exported chats as files instead."}}, {"@type": "Question", "name": "Can ChatGPT import Gemini chats or memory?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI's help center describes no import from other assistants. Upload the chats as files and ask ChatGPT to remember key details."}}, {"@type": "Question", "name": "Is Google Takeout good enough to move Gemini chats?", "acceptedAnswer": {"@type": "Answer", "text": "It gets everything out, but as one activity log, not one file per chat. For chats you plan to continue, per-chat Markdown files are easier to use."}}, {"@type": "Question", "name": "How many Gemini chats should I bring?", "acceptedAnswer": {"@type": "Answer", "text": "Only the ones you'll continue. A Project with a few focused files works better than hundreds of chats, and ChatGPT caps files per project."}}, {"@type": "Question", "name": "Is moving Gemini chats free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ferry exports single Gemini chats to Markdown for free, and Claude's memory import is on every plan."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Move a Gemini chat to Claude or ChatGPT", "step": [{"@type": "HowToStep", "position": 1, "text": "Install Ferry and turn on Gemini in its popup."}, {"@type": "HowToStep", "position": 2, "text": "Open the Gemini chat, click the Ferry icon and choose Markdown."}, {"@type": "HowToStep", "position": 3, "text": "Create a Project in Claude or ChatGPT and add the Markdown files."}, {"@type": "HowToStep", "position": 4, "text": "Start a chat in the Project and ask it to continue from the file."}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/site.css?v=1205b" />
+</head><body>
+<a class="skip" href="#top">Skip to content</a>
+<div class="page-bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72" srcset="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=1400&q=72 1400w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72 2000w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2800&q=72 2800w" sizes="100vw" alt="" style="object-position:center" decoding="async"></div>
+<header class="top" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Ferry home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f0a73a"/><path d="M7 19h18l-2.6 5.2a2 2 0 0 1-1.8 1.1H11.4a2 2 0 0 1-1.8-1.1z" fill="#0a1c1f"/><path d="M11 17V11h7l3 6z" fill="#0a1c1f"/><path d="M14 9V7h3v2" stroke="#0a1c1f" stroke-width="1.6" fill="none"/></svg>
+      Ferry
+    </a>
+    <nav aria-label="Main">
+      <a href="/#crossing">How it works</a>
+      <a href="/#try">Try it</a>
+      <a href="/#fares">Pricing</a>
+      <a href="/#questions">Questions</a>
+      <a href="/guides/">Guides</a>
+      <a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-nav" target="_blank" rel="noopener">Add to Chrome</a>
+    </nav>
+  </div>
+</header>
+<main id="top" class="article"><div class="wrap"><div class="sheet glass">
+<p class="crumb"><a href="/">Ferry</a> / <a href="/guides/">Guides</a> / Gemini to Claude or ChatGPT</p>
+<h1>How to move your Gemini chats to Claude or ChatGPT</h1>
+<p class="updated">Published December 17, 2026</p>
+<div class="quick"><p><b>Short answer:</b> Neither Claude nor ChatGPT imports Gemini conversations. Claude can import a summary of what Gemini knows about you, and ChatGPT has no import at all. To bring a real chat, save it from Gemini as Markdown and put the file in a Claude or ChatGPT Project.</p><a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-top" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></div>
+<p class="lead">Gemini added an import for chats coming in from ChatGPT and Claude in 2026 (see <a href="/import-chats-into-gemini/">importing chats into Gemini</a>). Going the other way has no matching button. Here is what carries over, what doesn't, and the steps that work for both destinations.</p>
+
+<h2>What carries over and what doesn't</h2>
+<table>
+<tr><th></th><th>Claude</th><th>ChatGPT</th></tr>
+<tr><td>Built-in memory import</td><td>Yes, paste text in settings</td><td>None documented</td></tr>
+<tr><td>Import of past conversations</td><td>No</td><td>No</td></tr>
+<tr><td>Read a chat you upload as a file</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Projects with files and instructions</td><td>Yes, including Free (up to 5 projects)</td><td>Yes, 5 to 40 files per project by plan</td></tr>
+</table>
+<p>Your Gemini history itself stays in Gemini. Whatever you bring is either a summary (memory) or a file you upload.</p>
+
+<h2>Step 1: get the chats out of Gemini</h2>
+<p>Google Takeout can export your Gemini activity, but it isn't under the product called Gemini, and it comes as one long activity log rather than one file per chat. Our <a href="/gemini-takeout-chats-missing/">Takeout guide</a> explains where to find it. That log is awkward to hand to another assistant.</p>
+<p>For the chats you actually want to continue, save each one as its own file:</p>
+<ol>
+<li class="step"><b>Install Ferry</b> (Chrome, Edge, Brave or Arc) and <b>turn on Gemini</b> in its popup. It asks for access to gemini.google.com.</li>
+<li class="step"><b>Open a chat</b> on gemini.google.com, click the Ferry icon and choose <b>Markdown</b>. It's free.</li>
+<li class="step"><b>Repeat</b> for each chat that matters. Name files by topic so they're easy to sort.</li>
+</ol>
+<p>Images in the chat become a text placeholder, so save any image you need separately. If you have many chats, Ferry Pro's Context Packs merge the chats you pick into one file, which is simpler to upload than twenty.</p>
+
+<h2>Step 2: bring your memory (optional)</h2>
+<p><b>Claude:</b> Anthropic's <a href="https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude" target="_blank" rel="noopener">memory import help page</a> gives a prompt to run in your current assistant that lists everything it has stored about you. Run it in Gemini, edit out anything you don't want to move, then in Claude go to Settings, Your Claude, Import, paste it and click Add to memory. Anthropic calls the import experimental, available on every plan including Free, and says Claude's memory focuses on work topics, so personal details may not stick.</p>
+<p><b>ChatGPT:</b> OpenAI's <a href="https://help.openai.com/en/articles/8590148" target="_blank" rel="noopener">memory FAQ</a> describes no import from other assistants. Saved memories include details you explicitly ask ChatGPT to remember, so paste the summary from Gemini into a chat and ask it to remember the parts you care about, or put standing preferences in custom instructions. A user <a href="https://community.openai.com/t/feature-request-native-conversation-history-import-from-gemini-claude-and-other-ai-platforms/1406967" target="_blank" rel="noopener">asked OpenAI for a native import</a> on its community forum in October 2026; no OpenAI reply appeared there.</p>
+
+<h2>Step 3: put the chats in a Project</h2>
+<p>A Project keeps the files and instructions available in every chat inside it, so you don't re-upload each time.</p>
+<ul>
+<li><b>Claude:</b> Projects, then New Project, then add the Markdown files with the + button and set project instructions. Anthropic's <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects" target="_blank" rel="noopener">Projects help</a> says context isn't shared between chats in a project unless it's in the project knowledge, and paid plans switch on retrieval automatically when knowledge nears the context limit.</li>
+<li><b>ChatGPT:</b> create a Project and add the files. OpenAI's <a href="https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt" target="_blank" rel="noopener">file upload help</a> lists 5 files per project on Free, 25 on Go and Plus, and 40 on Pro, Business, Enterprise and Edu. If you have more chats than that, combine related ones into one file.</li>
+</ul>
+
+<h2>Step 4: a starting prompt</h2>
+<pre class="code" data-lang="text"><code>The files in this project are my earlier conversations from Gemini.
+Read the one about [topic] and tell me where we left off, what was
+decided, and what the next step was. When I ask about details,
+look them up in the files instead of guessing.</code></pre>
+<p>Asking it to look things up in the files matters for long chats, since the assistant may not hold the whole file in view at once.</p>
+
+<h2>What differs between Claude and ChatGPT</h2>
+<ul>
+<li><b>Memory:</b> Claude has a paste-in import; ChatGPT needs you to tell it what to remember.</li>
+<li><b>Project size:</b> ChatGPT counts files per project, so fewer, larger files fit better. Claude's limit is the size of the knowledge, with retrieval on paid plans.</li>
+<li><b>Free plans:</b> Claude Free allows up to five projects. ChatGPT Free allows five files per project.</li>
+</ul>
+<p>Moving from ChatGPT instead? See <a href="/move-chatgpt-chats-to-claude/">moving ChatGPT chats to Claude</a>.</p>
+<h2>Common questions</h2>
+<details><summary>Can Claude import my Gemini conversations?</summary><p>No. Claude's import brings memory, a summary of what an assistant knows about you, not conversations. Upload exported chats as files instead.</p></details><details><summary>Can ChatGPT import Gemini chats or memory?</summary><p>OpenAI's help center describes no import from other assistants. Upload the chats as files and ask ChatGPT to remember key details.</p></details><details><summary>Is Google Takeout good enough to move Gemini chats?</summary><p>It gets everything out, but as one activity log, not one file per chat. For chats you plan to continue, per-chat Markdown files are easier to use.</p></details><details><summary>How many Gemini chats should I bring?</summary><p>Only the ones you'll continue. A Project with a few focused files works better than hundreds of chats, and ChatGPT caps files per project.</p></details><details><summary>Is moving Gemini chats free?</summary><p>Yes. Ferry exports single Gemini chats to Markdown for free, and Claude's memory import is on every plan.</p></details>
+<p class="cta"><a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-install" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></p>
+<p class="related">More guides: <a href="/import-chats-into-gemini/">Import ChatGPT and Claude chats into Gemini</a> · <a href="/export-gemini-chats-to-markdown/">Export Gemini chats to Markdown</a> · <a href="/move-chatgpt-chats-to-claude/">Move ChatGPT chats to Claude</a></p>
+</div></div></main>
+<footer class="foot">
+    <div class="wrap">
+    <div class="foot__close">
+      <h2 class="mega">Keep every chat you've ever had</h2>
+      <a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-close" target="_blank" rel="noopener">Add to Chrome, free</a>
+    </div>
+    <div class="foot__row">
+      <div><p class="foot__about">Ferry is a browser extension by Techcesories LLC, Georgia. Not affiliated with OpenAI, Anthropic or Google.</p></div>
+      <div><h3>Guides</h3><ul><li><a href="/conversations-json-to-markdown/">Free conversations.json converter</a></li><li><a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a></li><li><a href="/export-chatgpt-to-pdf/">Export ChatGPT to PDF</a></li><li><a href="/export-claude-to-markdown/">Export Claude to Markdown</a></li><li><a href="/export-claude-to-obsidian/">Export Claude to Obsidian</a></li><li><a href="/back-up-ai-chats/">Back up all your AI chats</a></li><li><a href="/move-chatgpt-chats-to-claude/">Move ChatGPT chats to Claude</a></li><li><a href="/chatgpt-export-not-working/">ChatGPT export not working</a></li><li><a href="/best-ai-chat-export-extensions/">Compare export extensions</a></li><li><a href="/guides/">All guides</a></li></ul></div>
+      <div><h3>Ferry</h3><ul><li><a href="/#crossing">How it works</a></li><li><a href="/#fares">Pricing</a></li><li><a href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao/reviews" target="_blank" rel="noopener" data-goatcounter-click="cta-review">Leave a review</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="mailto:contactus@techcesories.com">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li></ul></div>
+    </div>
+    <div class="foot__legal"><span>© 2026 Techcesories LLC · Photographs via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span><span>ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic. Gemini is a trademark of Google LLC.</span></div>
+  </div>
+</footer>
+<script src="/home.js?v=1205b" defer></script>
+<script data-goatcounter="https://techcesories.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
