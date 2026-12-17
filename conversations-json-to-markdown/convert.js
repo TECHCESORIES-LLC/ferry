@@ -1,4 +1,4 @@
-// Ferry free converter: ChatGPT or Claude data export -> Markdown files.
+// Ferry free converter: ChatGPT, Claude or Gemini (Takeout) data export -> Markdown files.
 // Runs entirely in the browser. Nothing is uploaded.
 (function (root) {
   'use strict';
@@ -139,6 +139,188 @@
     };
   }
 
+
+  // ---------- Gemini (Google Takeout, My Activity > Gemini Apps, JSON format) ----------
+  // One Takeout entry is one turn: the prompt is in `title` after a language-specific
+  // prefix ("Prompted " in English), the reply is HTML in safeHtmlItem[].html.
+  function isGeminiEntry(e) {
+    if (!e || typeof e !== 'object') return false;
+    if (Array.isArray(e.safeHtmlItem)) return true;
+    var h = String(e.header || '') + ' ' + (e.products || []).join(' ');
+    return /gemini|bard/i.test(h) && typeof e.title === 'string';
+  }
+  function isGemini(arr) {
+    if (!Array.isArray(arr) || !arr.length) return false;
+    var n = 0, m = Math.min(arr.length, 50);
+    for (var i = 0; i < m; i++) if (isGeminiEntry(arr[i])) n++;
+    return n > 0 && n >= m / 2;
+  }
+
+  // Finds the prompt prefix: "Prompted " in English, otherwise the text before ": "
+  // that most reply-bearing entries share (for example "Eingegebener Prompt: ").
+  function geminiPrefix(arr) {
+    var counts = {}, total = 0;
+    arr.forEach(function (e) {
+      if (!e || !Array.isArray(e.safeHtmlItem) || typeof e.title !== 'string') return;
+      total++;
+      if (/^Prompted /.test(e.title)) { counts['Prompted '] = (counts['Prompted '] || 0) + 1; return; }
+      var i = e.title.indexOf(': ');
+      if (i > 0 && i < 40) { var k = e.title.slice(0, i + 2); counts[k] = (counts[k] || 0) + 1; }
+    });
+    var best = null, bn = 0;
+    Object.keys(counts).forEach(function (k) { if (counts[k] > bn) { best = k; bn = counts[k]; } });
+    return best && bn >= Math.max(1, total * 0.5) ? best : null;
+  }
+
+  var ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'" };
+  function decodeEntities(s) {
+    return String(s).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+\d*);/gi, function (m, k) {
+      if (k[0] === '#') { var n = k[1] === 'x' || k[1] === 'X' ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10); return isNaN(n) ? m : String.fromCodePoint(n); }
+      return ENT.hasOwnProperty(k.toLowerCase()) ? ENT[k.toLowerCase()] : m;
+    });
+  }
+
+  // HTML to Markdown for Gemini replies. Uses the browser's DOMParser when there is one.
+  function htmlToMarkdown(html, Parser) {
+    Parser = Parser || (typeof DOMParser !== 'undefined' ? DOMParser : null);
+    if (!Parser) return decodeEntities(String(html).replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li|h\d)>/gi, '\n\n').replace(/<[^>]+>/g, '')).replace(/\n{3,}/g, '\n\n').trim();
+    var doc = new Parser().parseFromString('<body>' + html + '</body>', 'text/html');
+    function inline(node) {
+      var out = '';
+      node.childNodes.forEach(function (c) {
+        if (c.nodeType === 3) { out += c.nodeValue.replace(/\s+/g, ' '); return; }
+        if (c.nodeType !== 1) return;
+        var t = c.tagName.toLowerCase(), inner;
+        if (t === 'br') out += '  \n';
+        else if (t === 'strong' || t === 'b') { inner = inline(c).trim(); if (inner) out += '**' + inner + '**'; }
+        else if (t === 'em' || t === 'i') { inner = inline(c).trim(); if (inner) out += '*' + inner + '*'; }
+        else if (t === 'code') out += '`' + c.textContent + '`';
+        else if (t === 'a') { inner = inline(c).trim(); var href = c.getAttribute('href'); out += href && /^https?:/i.test(href) ? '[' + (inner || href) + '](' + href + ')' : inner; }
+        else if (t === 'img') { var alt = c.getAttribute('alt'); out += '*[image' + (alt ? ': ' + alt : '') + ']*'; }
+        else out += inline(c);
+      });
+      return out;
+    }
+    function list(el, ordered, depth) {
+      var lines = [], n = 1;
+      el.childNodes.forEach(function (li) {
+        if (li.nodeType !== 1 || li.tagName.toLowerCase() !== 'li') return;
+        var pad = new Array(depth + 1).join('   ');
+        var mark = ordered ? (n++) + '. ' : '- ';
+        var text = '', subs = [];
+        li.childNodes.forEach(function (c) {
+          var t = c.nodeType === 1 ? c.tagName.toLowerCase() : '';
+          if (t === 'ul' || t === 'ol') subs.push(list(c, t === 'ol', depth + 1));
+          else if (t === 'p') text += (text ? ' ' : '') + inline(c).trim();
+          else if (c.nodeType === 3 || c.nodeType === 1) { var w = c.nodeType === 3 ? c.nodeValue.replace(/\s+/g, ' ') : inline({ childNodes: [c] }); text += w; }
+        });
+        lines.push(pad + mark + text.trim());
+        subs.forEach(function (s) { lines.push(s); });
+      });
+      return lines.join('\n');
+    }
+    function table(el) {
+      var rows = [];
+      el.querySelectorAll('tr').forEach(function (tr) {
+        var cells = [];
+        tr.childNodes.forEach(function (td) { if (td.nodeType === 1 && /^t[dh]$/i.test(td.tagName)) cells.push(inline(td).trim().replace(/\|/g, '\\|')); });
+        if (cells.length) rows.push(cells);
+      });
+      if (!rows.length) return '';
+      var w = Math.max.apply(null, rows.map(function (r) { return r.length; }));
+      rows = rows.map(function (r) { while (r.length < w) r.push(''); return r; });
+      var out = ['| ' + rows[0].join(' | ') + ' |', '|' + new Array(w + 1).join(' --- |')];
+      rows.slice(1).forEach(function (r) { out.push('| ' + r.join(' | ') + ' |'); });
+      return out.join('\n');
+    }
+    function blocks(node) {
+      var out = [], buf = '';
+      function flush() { if (buf.trim()) out.push(buf.trim()); buf = ''; }
+      node.childNodes.forEach(function (c) {
+        if (c.nodeType === 3) { buf += c.nodeValue.replace(/\s+/g, ' '); return; }
+        if (c.nodeType !== 1) return;
+        var t = c.tagName.toLowerCase();
+        var m = /^h([1-6])$/.exec(t);
+        if (m) { flush(); out.push(new Array(+m[1] + 2 > 6 ? 7 : +m[1] + 2).join('#') + ' ' + inline(c).trim()); }
+        else if (t === 'p') { flush(); var p = inline(c).trim(); if (p) out.push(p); }
+        else if (t === 'pre') {
+          flush();
+          var code = c.querySelector('code'), lang = '';
+          var cls = (code && code.getAttribute('class')) || c.getAttribute('class') || '';
+          var lm = /language-([\w+#-]+)/.exec(cls); if (lm) lang = lm[1];
+          out.push(fence((code || c).textContent, lang));
+        }
+        else if (t === 'ul' || t === 'ol') { flush(); out.push(list(c, t === 'ol', 0)); }
+        else if (t === 'table') { flush(); var tb = table(c); if (tb) out.push(tb); }
+        else if (t === 'blockquote') { flush(); out.push(blocks(c).split('\n').map(function (l) { return '> ' + l; }).join('\n')); }
+        else if (t === 'hr') { flush(); out.push('---'); }
+        else if (t === 'div' || t === 'section' || t === 'article') { flush(); var b = blocks(c); if (b) out.push(b); }
+        else if (t === 'br') buf += '\n';
+        else buf += inline({ childNodes: [c] });
+      });
+      flush();
+      return out.join('\n\n');
+    }
+    return blocks(doc.body).replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function geminiChatId(e) {
+    var urls = [];
+    if (e.titleUrl) urls.push(e.titleUrl);
+    (e.details || []).forEach(function (d) { if (d && d.url) urls.push(d.url); });
+    for (var i = 0; i < urls.length; i++) {
+      var m = /gemini\.google\.com\/(?:u\/\d+\/)?app\/([A-Za-z0-9_-]+)/.exec(urls[i]);
+      if (m) return m[1];
+    }
+    return '';
+  }
+
+  // Groups turns into chats by the chat link when Takeout includes it, otherwise by day.
+  function geminiGroups(arr, opts) {
+    var prefix = geminiPrefix(arr);
+    var groups = {}, order = [];
+    arr.forEach(function (e) {
+      if (!e || typeof e.title !== 'string') return;
+      var hasReply = Array.isArray(e.safeHtmlItem) && e.safeHtmlItem.length;
+      var prompted = prefix && e.title.indexOf(prefix) === 0;
+      if (!hasReply && !prompted) return; // "Used Gemini Apps", feedback, Canvas records
+      var prompt = prompted ? e.title.slice(prefix.length) : e.title;
+      var reply = (e.safeHtmlItem || []).map(function (h) { return htmlToMarkdown(h && h.html || '', opts.Parser); }).filter(Boolean).join('\n\n');
+      var files = [];
+      (e.attachedFiles || []).forEach(function (f) { if (f) files.push(typeof f === 'string' ? f : f.name || ''); });
+      if (e.imageFile) files.push(e.imageFile);
+      files = files.filter(Boolean);
+      var t = iso(e.time);
+      var id = geminiChatId(e);
+      var key = id || ('day:' + (t ? t.slice(0, 10) : 'undated'));
+      if (!groups[key]) { groups[key] = { id: id, day: t ? t.slice(0, 10) : '', items: [] }; order.push(key); }
+      groups[key].items.push({ time: t, prompt: clean(decodeEntities(prompt)).trim(), reply: clean(reply).trim(), files: files });
+    });
+    return order.map(function (k) { return groups[k]; });
+  }
+
+  function geminiConvert(g) {
+    var items = g.items.slice().sort(function (a, b) { return a.time < b.time ? -1 : a.time > b.time ? 1 : 0; });
+    var turns = [];
+    items.forEach(function (it) {
+      var p = it.prompt;
+      if (it.files.length) p += (p ? '\n\n' : '') + '*Attached: ' + it.files.join(', ') + '*';
+      if (p) turns.push({ who: 'You', text: p });
+      if (it.reply) turns.push({ who: 'Gemini', text: it.reply });
+    });
+    var first = items[0] || {};
+    var title = (first.prompt || 'Gemini chat').replace(/\s+/g, ' ').slice(0, 70);
+    if (!g.id && g.day) title = 'Gemini ' + g.day + ': ' + title;
+    return {
+      title: title,
+      source: 'Gemini',
+      created: first.time || '',
+      updated: (items[items.length - 1] || {}).time || '',
+      url: g.id ? 'https://gemini.google.com/app/' + g.id : '',
+      turns: turns
+    };
+  }
+
   // ---------- Markdown ----------
   function toMarkdown(c, opts) {
     var lines = [];
@@ -157,17 +339,19 @@
   function detect(arr) {
     if (isChatGPT(arr)) return 'chatgpt';
     if (isClaude(arr)) return 'claude';
+    if (isGemini(arr)) return 'gemini';
     return null;
   }
 
   function convertAll(arr, opts) {
     opts = opts || {};
     var kind = detect(arr);
-    if (!kind) throw new Error('This does not look like a ChatGPT or Claude conversations.json file.');
-    var fn = kind === 'chatgpt' ? gptConvert : claudeConvert;
+    if (!kind) throw new Error('This does not look like a ChatGPT or Claude conversations.json file, or a Gemini MyActivity.json file.');
+    var fn = kind === 'chatgpt' ? gptConvert : kind === 'claude' ? claudeConvert : geminiConvert;
+    var items = kind === 'gemini' ? geminiGroups(arr, opts) : arr;
     var used = {};
     var files = [];
-    arr.forEach(function (convo) {
+    items.forEach(function (convo) {
       var c;
       try { c = fn(convo, opts); } catch (e) { return; }
       if (!c.turns.length) return;
@@ -238,8 +422,10 @@
       var lho = dv.getUint32(p + 42, true);
       var name = dec.decode(u8.subarray(p + 46, p + 46 + nlen));
       p += 46 + nlen + xlen + clen;
-      if (!/(^|\/)conversations(-\d+)?\.json$/i.test(name)) continue;
-      if (csize === 0xffffffff) throw new Error('This export is too large to unzip here. Unzip it first and choose conversations.json.');
+      var isConvo = /(^|\/)conversations(-\d+)?\.json$/i.test(name);
+      var isGem = /(gemini|bard)[^\/]*\/My ?Activity\.json$/i.test(name);
+      if (!isConvo && !isGem) continue;
+      if (csize === 0xffffffff) throw new Error('This export is too large to unzip here. Unzip it first and choose conversations.json (or MyActivity.json for Gemini).');
       var start = lho + 30 + dv.getUint16(lho + 26, true) + dv.getUint16(lho + 28, true);
       var raw = u8.subarray(start, start + csize);
       var data = method === 0 ? raw : method === 8 ? await inflateRaw(raw) : null;
@@ -250,7 +436,7 @@
     return found;
   }
 
-  var api = { convertAll: convertAll, detect: detect, toMarkdown: toMarkdown, makeZip: makeZip, readZipConversations: readZipConversations, crc32: crc32 };
+  var api = { convertAll: convertAll, detect: detect, toMarkdown: toMarkdown, htmlToMarkdown: htmlToMarkdown, makeZip: makeZip, readZipConversations: readZipConversations, crc32: crc32 };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.FerryConvert = api;
 })(this);

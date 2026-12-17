@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT PDF Missing the Start of a Long Chat? The Fix | Ferry</title>
+<meta name="description" content="Printing a long ChatGPT chat to PDF saves only part of it, because ChatGPT loads long chats in pieces. Why it happens and how to get the whole chat." />
+<link rel="canonical" href="https://ferry.techcesories.com/chatgpt-long-chat-pdf-cut-off/" />
+<meta name="theme-color" content="#051a1f" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ferry" />
+<meta property="og:title" content="ChatGPT PDF Missing the Start of a Long Chat? The Fix | Ferry" />
+<meta property="og:description" content="Printing a long ChatGPT chat to PDF saves only part of it, because ChatGPT loads long chats in pieces. Why it happens and how to get the whole chat." />
+<meta property="og:url" content="https://ferry.techcesories.com/chatgpt-long-chat-pdf-cut-off/" />
+<meta property="og:image" content="https://ferry.techcesories.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ChatGPT PDF Missing the Start of a Long Chat? The Fix | Ferry" />
+<meta name="twitter:description" content="Printing a long ChatGPT chat to PDF saves only part of it, because ChatGPT loads long chats in pieces. Why it happens and how to get the whole chat." />
+<meta name="twitter:image" content="https://ferry.techcesories.com/og.png" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ChatGPT PDF only shows part of a long chat? Why, and the fix", "description": "Printing a long ChatGPT chat to PDF saves only part of it, because ChatGPT loads long chats in pieces. Why it happens and how to get the whole chat.", "url": "https://ferry.techcesories.com/chatgpt-long-chat-pdf-cut-off/", "image": "https://ferry.techcesories.com/og.png", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}, "publisher": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ferry", "item": "https://ferry.techcesories.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://ferry.techcesories.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Long ChatGPT chat cut off", "item": "https://ferry.techcesories.com/chatgpt-long-chat-pdf-cut-off/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my ChatGPT PDF blank or cut off?", "acceptedAnswer": {"@type": "Answer", "text": "Print captures only the messages loaded on the page. Long chats load in pieces, so the start is often missing."}}, {"@type": "Question", "name": "Does copying the whole chat work?", "acceptedAnswer": {"@type": "Answer", "text": "It has the same problem: you copy only what's loaded."}}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/site.css?v=1205b" />
+</head><body>
+<a class="skip" href="#top">Skip to content</a>
+<div class="page-bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72" srcset="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=1400&q=72 1400w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72 2000w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2800&q=72 2800w" sizes="100vw" alt="" style="object-position:center" decoding="async"></div>
+<header class="top" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Ferry home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f0a73a"/><path d="M7 19h18l-2.6 5.2a2 2 0 0 1-1.8 1.1H11.4a2 2 0 0 1-1.8-1.1z" fill="#0a1c1f"/><path d="M11 17V11h7l3 6z" fill="#0a1c1f"/><path d="M14 9V7h3v2" stroke="#0a1c1f" stroke-width="1.6" fill="none"/></svg>
+      Ferry
+    </a>
+    <nav aria-label="Main">
+      <a href="/#crossing">How it works</a>
+      <a href="/#try">Try it</a>
+      <a href="/#fares">Pricing</a>
+      <a href="/#questions">Questions</a>
+      <a href="/guides/">Guides</a>
+      <a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-nav" target="_blank" rel="noopener">Add to Chrome</a>
+    </nav>
+  </div>
+</header>
+<main id="top" class="article"><div class="wrap"><div class="sheet glass">
+<p class="crumb"><a href="/">Ferry</a> / <a href="/guides/">Guides</a> / Long ChatGPT chat cut off</p>
+<h1>ChatGPT PDF only shows part of a long chat? Why, and the fix</h1>
+<p class="updated">Published December 17, 2026</p>
+<div class="quick"><p><b>Short answer:</b> ChatGPT loads long chats in pieces, and print saves only what's loaded. Scroll to the very top before printing, or export with Ferry, which reads the conversation data instead of the screen.</p><a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-top" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></div>
+<p class="lead">You printed a long ChatGPT chat to PDF and the first half is missing. That's not you.</p>
+<h2>Why it happens</h2>
+<p>ChatGPT now loads long conversations a section at a time as you scroll. Users on the OpenAI community forum reported in September 2026 that printing a long chat captures only part of it. Print, copy-all and many screen-reading extensions only see the messages that are loaded at that moment.</p>
+<h2>Fix 1: load everything, then print</h2>
+<ol>
+<li class="step">Open the chat and scroll slowly to the very top until no more messages load.</li>
+<li class="step">Press Ctrl+P (Cmd+P) and choose <b>Save as PDF</b>.</li>
+<li class="step">Check the first and last pages against the chat.</li>
+</ol>
+<p>On very long chats this can take a while, and the page may unload older messages again.</p>
+<h2>Fix 2: export from the data, not the screen</h2>
+<p><a href="/">Ferry</a> reads the conversation from ChatGPT's own data where it can, so it isn't limited to what's loaded. Click the Ferry icon on the chat, pick <b>PDF</b>, and save. Its Markdown export also records the message count, so you can check nothing is missing. Free covers unlimited single-chat exports to Markdown, JSON, PDF, the clipboard and Obsidian, with a small Ferry line at the end of each file. Pro is $19.99 a year, or a one-time pass from $2.99 for a month.</p>
+<h2>Fix 3: the official export</h2>
+<p>ChatGPT's data export has every message, as JSON. Request it under Settings, Data controls, then turn it into readable files with the <a href="/conversations-json-to-markdown/">free converter</a>. <a href="/chatgpt-export-not-working/">Export email not arriving?</a></p>
+
+<h2>Common questions</h2>
+<details><summary>Why is my ChatGPT PDF blank or cut off?</summary><p>Print captures only the messages loaded on the page. Long chats load in pieces, so the start is often missing.</p></details><details><summary>Does copying the whole chat work?</summary><p>It has the same problem: you copy only what's loaded.</p></details>
+<p class="cta"><a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-install" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></p>
+<p class="related">More guides: <a href="/export-chatgpt-to-pdf/">ChatGPT to PDF</a> · <a href="/export-single-chatgpt-conversation/">Export one ChatGPT chat</a> · <a href="/chatgpt-export-not-working/">Export not working</a></p>
+</div></div></main>
+<footer class="foot">
+    <div class="wrap">
+    <div class="foot__close">
+      <h2 class="mega">Keep every chat you've ever had</h2>
+      <a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-close" target="_blank" rel="noopener">Add to Chrome, free</a>
+    </div>
+    <div class="foot__row">
+      <div><p class="foot__about">Ferry is a browser extension by Techcesories LLC, Georgia. Not affiliated with OpenAI, Anthropic or Google.</p></div>
+      <div><h3>Guides</h3><ul><li><a href="/conversations-json-to-markdown/">Free conversations.json converter</a></li><li><a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a></li><li><a href="/export-chatgpt-to-pdf/">Export ChatGPT to PDF</a></li><li><a href="/export-claude-to-markdown/">Export Claude to Markdown</a></li><li><a href="/export-claude-to-obsidian/">Export Claude to Obsidian</a></li><li><a href="/back-up-ai-chats/">Back up all your AI chats</a></li><li><a href="/move-chatgpt-chats-to-claude/">Move ChatGPT chats to Claude</a></li><li><a href="/chatgpt-export-not-working/">ChatGPT export not working</a></li><li><a href="/best-ai-chat-export-extensions/">Compare export extensions</a></li><li><a href="/guides/">All guides</a></li></ul></div>
+      <div><h3>Ferry</h3><ul><li><a href="/#crossing">How it works</a></li><li><a href="/#fares">Pricing</a></li><li><a href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao/reviews" target="_blank" rel="noopener" data-goatcounter-click="cta-review">Leave a review</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="mailto:contactus@techcesories.com">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li></ul></div>
+    </div>
+    <div class="foot__legal"><span>© 2026 Techcesories LLC · Photographs via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span><span>ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic. Gemini is a trademark of Google LLC.</span></div>
+  </div>
+</footer>
+<script src="/home.js?v=1205b" defer></script>
+<script data-goatcounter="https://techcesories.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

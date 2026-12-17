@@ -33,9 +33,10 @@
     say('Reading ' + file.name + '…');
     try {
       var texts;
+      if (/\.html?$/i.test(file.name)) throw new Error('That is the HTML version of Google Takeout. Export again with the format set to JSON, then choose MyActivity.json from the Gemini Apps folder.');
       if (/\.zip$/i.test(file.name)) {
         texts = await C.readZipConversations(await file.arrayBuffer());
-        if (!texts.length) throw new Error('No conversations.json inside that ZIP.');
+        if (!texts.length) throw new Error('No conversations.json (ChatGPT, Claude) or Gemini Apps MyActivity.json inside that ZIP.');
       } else {
         texts = [{ name: file.name, text: await file.text() }];
       }
@@ -47,15 +48,15 @@
       });
       run(all);
     } catch (e) {
-      say(e && e.message && !/JSON at position|Unexpected token/.test(e.message) ? e.message : 'That file could not be read as a ChatGPT or Claude export.', true);
+      say(e && e.message && !/JSON at position|Unexpected token/.test(e.message) ? e.message : 'That file could not be read as a ChatGPT, Claude or Gemini export.', true);
     }
   }
 
   function run(all) {
     var res = C.convertAll(all, opts());
     current = { all: all, res: res };
-    var src = res.kind === 'chatgpt' ? 'ChatGPT' : 'Claude';
-    if (!res.files.length) { say('No conversations found in that file. Is it the conversations.json from a ChatGPT or Claude export?', true); return; }
+    var src = res.kind === 'chatgpt' ? 'ChatGPT' : res.kind === 'claude' ? 'Claude' : 'Gemini';
+    if (!res.files.length) { say('No conversations found in that file. Is it conversations.json from ChatGPT or Claude, or MyActivity.json from Gemini?', true); return; }
     say(res.files.length + ' ' + src + (res.files.length === 1 ? ' chat' : ' chats') + ' converted. Nothing left your computer.');
     list.innerHTML = res.files.slice(0, 200).map(function (f) {
       return '<li><span>' + esc(f.title) + '</span><small>' + (f.date || '') + ' · ' + f.turns + (f.turns === 1 ? ' turn' : ' turns') + '</small></li>';

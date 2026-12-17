@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini Takeout to Markdown: Free MyActivity.json Converter | Ferry</title>
+<meta name="description" content="Turn your Google Takeout Gemini history (MyActivity.json) into one Markdown file per chat. Free, runs in your browser, nothing uploaded." />
+<link rel="canonical" href="https://ferry.techcesories.com/gemini-takeout-to-markdown/" />
+<meta name="theme-color" content="#051a1f" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ferry" />
+<meta property="og:title" content="Gemini Takeout to Markdown: Free MyActivity.json Converter | Ferry" />
+<meta property="og:description" content="Turn your Google Takeout Gemini history (MyActivity.json) into one Markdown file per chat. Free, runs in your browser, nothing uploaded." />
+<meta property="og:url" content="https://ferry.techcesories.com/gemini-takeout-to-markdown/" />
+<meta property="og:image" content="https://ferry.techcesories.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Gemini Takeout to Markdown: Free MyActivity.json Converter | Ferry" />
+<meta name="twitter:description" content="Turn your Google Takeout Gemini history (MyActivity.json) into one Markdown file per chat. Free, runs in your browser, nothing uploaded." />
+<meta name="twitter:image" content="https://ferry.techcesories.com/og.png" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gemini Takeout to Markdown converter", "url": "https://ferry.techcesories.com/gemini-takeout-to-markdown/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free in-browser converter that turns a Google Takeout Gemini Apps activity file (MyActivity.json) into one Markdown file per chat.", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "publisher": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ferry", "item": "https://ferry.techcesories.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://ferry.techcesories.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Gemini Takeout to Markdown", "item": "https://ferry.techcesories.com/gemini-takeout-to-markdown/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Takeout give me HTML instead of JSON?", "acceptedAnswer": {"@type": "Answer", "text": "HTML is Takeout's default for activity records. Start a new export, click Multiple formats, and set activity records to JSON."}}, {"@type": "Question", "name": "Why are some chats split by day?", "acceptedAnswer": {"@type": "Answer", "text": "Takeout doesn't always record which chat a prompt belonged to. When it does, the converter groups by chat. When it doesn't, it groups that day's prompts into one file."}}, {"@type": "Question", "name": "Does it work with Takeout in other languages?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Takeout puts a word like Prompted in front of each prompt, in your account's language. The converter finds that prefix and removes it."}}, {"@type": "Question", "name": "Are my images and Canvas documents included?", "acceptedAnswer": {"@type": "Answer", "text": "The Markdown notes attached file names. Takeout keeps images as separate files, and Canvas records are skipped because they are not chat turns."}}, {"@type": "Question", "name": "Is anything uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The file is read and converted in your browser tab. The page sends only an anonymous count that the converter was used."}}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/site.css?v=1205b" />
+</head><body>
+<a class="skip" href="#top">Skip to content</a>
+<div class="page-bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72" srcset="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=1400&q=72 1400w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72 2000w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2800&q=72 2800w" sizes="100vw" alt="" style="object-position:center" decoding="async"></div>
+<header class="top" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Ferry home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f0a73a"/><path d="M7 19h18l-2.6 5.2a2 2 0 0 1-1.8 1.1H11.4a2 2 0 0 1-1.8-1.1z" fill="#0a1c1f"/><path d="M11 17V11h7l3 6z" fill="#0a1c1f"/><path d="M14 9V7h3v2" stroke="#0a1c1f" stroke-width="1.6" fill="none"/></svg>
+      Ferry
+    </a>
+    <nav aria-label="Main">
+      <a href="/#crossing">How it works</a>
+      <a href="/#try">Try it</a>
+      <a href="/#fares">Pricing</a>
+      <a href="/#questions">Questions</a>
+      <a href="/guides/">Guides</a>
+      <a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-nav" target="_blank" rel="noopener">Add to Chrome</a>
+    </nav>
+  </div>
+</header>
+<main id="top" class="article"><div class="wrap"><div class="sheet glass">
+<p class="crumb"><a href="/">Ferry</a> / <a href="/guides/">Guides</a> / Gemini Takeout to Markdown</p>
+<h1>Convert Gemini Takeout to Markdown</h1>
+<p class="updated">Published December 17, 2026</p>
+<p class="lead">Google Takeout saves your Gemini history as one long activity log. Drop it below and get one readable Markdown file per chat.</p>
+<p>It runs in your browser, so the file never leaves your computer. No account, free.</p>
+
+<div class="tool" id="drop">
+  <p class="tool__title">Drop your Takeout ZIP or <code>MyActivity.json</code> here</p>
+  <p class="tool__pick"><input type="file" id="file" class="vh" accept=".zip,.json,application/json,application/zip"><label for="file" class="btn btn--ghost btn--sm">Choose a file</label></p>
+  <fieldset class="tool__opts"><legend class="vh">Options</legend>
+    <label><input type="checkbox" id="o-fm" checked> Front matter (title, dates, link)</label>
+    <label><input type="checkbox" id="o-date" checked> Date at the start of each file name</label>
+    <label><input type="checkbox" id="o-tools"> Include tool output (code runs, searches)</label>
+    <label><input type="checkbox" id="o-think"> Include Claude's thinking</label>
+  </fieldset>
+  <p id="status" class="tool__status" role="status" aria-live="polite">Works with ChatGPT, Claude and Gemini (Takeout) exports. Nothing leaves your computer.</p>
+  <p id="zipnote" class="tool__status bad" hidden>This browser can't open ZIP files here. Unzip the export first, then drop <code>conversations.json</code>.</p>
+  <div id="result" hidden>
+    <p class="tool__dl"><button type="button" id="dl-zip" class="btn btn--beacon btn--sm" data-goatcounter-click="converter-zip">Download all as a ZIP of .md files</button> <button type="button" id="dl-one" class="btn btn--ghost btn--sm" data-goatcounter-click="converter-one">Download one combined .md</button></p>
+    <ul id="list" class="tool__list"></ul>
+  </div>
+</div>
+
+
+<h2>Step 1: export Gemini from Google Takeout</h2>
+<ol>
+<li class="step">Open Google Takeout and click <b>Deselect all</b>.</li>
+<li class="step">Tick <b>My Activity</b>, click <b>All activity data included</b>, deselect all, and tick only <b>Gemini Apps</b>.</li>
+<li class="step">Click <b>Multiple formats</b> and set activity records to <b>JSON</b>. Takeout picks HTML unless you change it.</li>
+<li class="step">Create the export and download the ZIP when Google emails you.</li>
+<li class="step">Drop the ZIP above. The converter finds <code>My Activity/Gemini Apps/MyActivity.json</code> inside it.</li>
+</ol>
+<p>If Gemini Apps Activity was turned off, Takeout has no chats to give you. <a href="/gemini-takeout-chats-missing/">Chats missing from Takeout?</a></p>
+
+<h2>Step 2: what the converter fixes</h2>
+<table>
+<tr><th>In MyActivity.json</th><th>In your Markdown</th></tr>
+<tr><td>One record per prompt and reply, newest first</td><td>Turns grouped into chats, oldest first</td></tr>
+<tr><td>Prompts that start with &quot;Prompted&quot; (or the word in your language)</td><td>The prompt alone, under a <b>You</b> heading</td></tr>
+<tr><td>Replies stored as HTML</td><td>Markdown headings, lists, tables, links and code blocks with their language</td></tr>
+<tr><td>A chat link, when Takeout kept one</td><td>One file per chat, with the link in the front matter</td></tr>
+<tr><td>No chat link</td><td>One file per day, titled with the date and first prompt</td></tr>
+<tr><td>Feedback, Canvas and &quot;Used Gemini Apps&quot; records</td><td>Skipped</td></tr>
+</table>
+<p>The files open in any editor and drop straight into an Obsidian vault. <a href="/export-gemini-to-obsidian/">Gemini to Obsidian</a>.</p>
+
+<h2>Skip Takeout for one chat</h2>
+<p>Takeout is slow and all or nothing. <a href="/">Ferry</a> is a free Chrome extension that saves the Gemini chat you have open as Markdown, JSON or PDF in one click, with every prompt in order. <a href="/export-gemini-chats-to-markdown/">How it works for Gemini</a>.</p>
+
+<h2>Common questions</h2>
+<details><summary>Why does Takeout give me HTML instead of JSON?</summary><p>HTML is Takeout&#x27;s default for activity records. Start a new export, click Multiple formats, and set activity records to JSON.</p></details><details><summary>Why are some chats split by day?</summary><p>Takeout doesn&#x27;t always record which chat a prompt belonged to. When it does, the converter groups by chat. When it doesn&#x27;t, it groups that day&#x27;s prompts into one file.</p></details><details><summary>Does it work with Takeout in other languages?</summary><p>Yes. Takeout puts a word like Prompted in front of each prompt, in your account&#x27;s language. The converter finds that prefix and removes it.</p></details><details><summary>Are my images and Canvas documents included?</summary><p>The Markdown notes attached file names. Takeout keeps images as separate files, and Canvas records are skipped because they are not chat turns.</p></details><details><summary>Is anything uploaded?</summary><p>No. The file is read and converted in your browser tab. The page sends only an anonymous count that the converter was used.</p></details>
+<p class="cta"><a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-install" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></p>
+<p class="related">More guides: <a href="/conversations-json-to-markdown/">ChatGPT and Claude export converter</a> · <a href="/export-gemini-to-pdf/">Gemini to PDF</a> · <a href="/back-up-ai-chats/">Back up AI chats</a> · <a href="/import-chats-into-gemini/">Import chats into Gemini</a></p>
+</div></div></main>
+<footer class="foot">
+    <div class="wrap">
+    <div class="foot__close">
+      <h2 class="mega">Keep every chat you've ever had</h2>
+      <a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-close" target="_blank" rel="noopener">Add to Chrome, free</a>
+    </div>
+    <div class="foot__row">
+      <div><p class="foot__about">Ferry is a browser extension by Techcesories LLC, Georgia. Not affiliated with OpenAI, Anthropic or Google.</p></div>
+      <div><h3>Guides</h3><ul><li><a href="/conversations-json-to-markdown/">Free conversations.json converter</a></li><li><a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a></li><li><a href="/export-chatgpt-to-pdf/">Export ChatGPT to PDF</a></li><li><a href="/export-claude-to-markdown/">Export Claude to Markdown</a></li><li><a href="/export-claude-to-obsidian/">Export Claude to Obsidian</a></li><li><a href="/back-up-ai-chats/">Back up all your AI chats</a></li><li><a href="/move-chatgpt-chats-to-claude/">Move ChatGPT chats to Claude</a></li><li><a href="/chatgpt-export-not-working/">ChatGPT export not working</a></li><li><a href="/best-ai-chat-export-extensions/">Compare export extensions</a></li><li><a href="/guides/">All guides</a></li></ul></div>
+      <div><h3>Ferry</h3><ul><li><a href="/#crossing">How it works</a></li><li><a href="/#fares">Pricing</a></li><li><a href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao/reviews" target="_blank" rel="noopener" data-goatcounter-click="cta-review">Leave a review</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="mailto:contactus@techcesories.com">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li></ul></div>
+    </div>
+    <div class="foot__legal"><span>© 2026 Techcesories LLC · Photographs via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span><span>ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic. Gemini is a trademark of Google LLC.</span></div>
+  </div>
+</footer>
+<script src="/conversations-json-to-markdown/convert.js" defer></script>
+<script src="/conversations-json-to-markdown/ui.js" defer></script>
+<script src="/home.js?v=1205b" defer></script>
+<script data-goatcounter="https://techcesories.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
