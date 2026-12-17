@@ -51,8 +51,8 @@
 <p class="crumb"><a href="/">Ferry</a> / <a href="/guides/">Guides</a> / Gemini to Claude or ChatGPT</p>
 <h1>How to move your Gemini chats to Claude or ChatGPT</h1>
 <p class="updated">Published December 17, 2026</p>
-<div class="quick"><p><b>Short answer:</b> Neither Claude nor ChatGPT imports Gemini conversations. Claude can import a summary of what Gemini knows about you, and ChatGPT has no import at all. To bring a real chat, save it from Gemini as Markdown and put the file in a Claude or ChatGPT Project.</p><a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-top" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></div>
-<p class="lead">Gemini added an import for chats coming in from ChatGPT and Claude in 2026 (see <a href="/import-chats-into-gemini/">importing chats into Gemini</a>). Going the other way has no matching button. Here is what carries over, what doesn't, and the steps that work for both destinations.</p>
+<div class="quick"><p>Neither Claude nor ChatGPT imports Gemini conversations. Claude can import a summary of what Gemini knows about you, and ChatGPT has no import at all. To bring a real chat, save it from Gemini as Markdown and put the file in a Claude or ChatGPT Project.</p><a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao" data-goatcounter-click="cta-top" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></div>
+<p class="lead">Gemini added an import for chats coming in from ChatGPT and Claude in 2026 (see <a href="/import-chats-into-gemini/">importing chats into Gemini</a>). Going the other way has no matching button, but you can still carry your memory and the chats you need to either assistant.</p>
 
 <h2>What carries over and what doesn't</h2>
 <table>
@@ -66,23 +66,23 @@
 
 <h2>Step 1: get the chats out of Gemini</h2>
 <p>Google Takeout can export your Gemini activity, but it isn't under the product called Gemini, and it comes as one long activity log rather than one file per chat. Our <a href="/gemini-takeout-chats-missing/">Takeout guide</a> explains where to find it. That log is awkward to hand to another assistant.</p>
-<p>For the chats you actually want to continue, save each one as its own file:</p>
+<p>For the chats you actually want to continue, save each one as its own file (the <a href="/export-gemini-chats-to-markdown/">Gemini to Markdown guide</a> has more detail):</p>
 <ol>
-<li class="step"><b>Install Ferry</b> (Chrome, Edge, Brave or Arc) and <b>turn on Gemini</b> in its popup. It asks for access to gemini.google.com.</li>
-<li class="step"><b>Open a chat</b> on gemini.google.com, click the Ferry icon and choose <b>Markdown</b>. It's free.</li>
-<li class="step"><b>Repeat</b> for each chat that matters. Name files by topic so they're easy to sort.</li>
+<li class="step">Install Ferry (Chrome, Edge, Brave or Arc) and turn on Gemini in its popup. It asks for access to gemini.google.com.</li>
+<li class="step">Open a chat on gemini.google.com, click the Ferry icon and choose <b>Markdown</b>. It's free.</li>
+<li class="step">Repeat for each chat that matters, naming the files by topic so they're easy to sort.</li>
 </ol>
 <p>Images in the chat become a text placeholder, so save any image you need separately. If you have many chats, Ferry Pro's Context Packs merge the chats you pick into one file, which is simpler to upload than twenty.</p>
 
 <h2>Step 2: bring your memory (optional)</h2>
-<p><b>Claude:</b> Anthropic's <a href="https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude" target="_blank" rel="noopener">memory import help page</a> gives a prompt to run in your current assistant that lists everything it has stored about you. Run it in Gemini, edit out anything you don't want to move, then in Claude go to Settings, Your Claude, Import, paste it and click Add to memory. Anthropic calls the import experimental, available on every plan including Free, and says Claude's memory focuses on work topics, so personal details may not stick.</p>
-<p><b>ChatGPT:</b> OpenAI's <a href="https://help.openai.com/en/articles/8590148" target="_blank" rel="noopener">memory FAQ</a> describes no import from other assistants. Saved memories include details you explicitly ask ChatGPT to remember, so paste the summary from Gemini into a chat and ask it to remember the parts you care about, or put standing preferences in custom instructions. A user <a href="https://community.openai.com/t/feature-request-native-conversation-history-import-from-gemini-claude-and-other-ai-platforms/1406967" target="_blank" rel="noopener">asked OpenAI for a native import</a> on its community forum in October 2026; no OpenAI reply appeared there.</p>
+<p>For Claude, Anthropic's <a href="https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude" target="_blank" rel="noopener">memory import help page</a> gives a prompt to run in your current assistant that lists everything it has stored about you. Run it in Gemini, edit out anything you don't want to move, then in Claude go to Settings, Your Claude, Import, paste it and click Add to memory. Anthropic calls the import experimental, available on every plan including Free, and says Claude's memory focuses on work topics, so personal details may not stick.</p>
+<p>For ChatGPT, OpenAI's <a href="https://help.openai.com/en/articles/8590148" target="_blank" rel="noopener">memory FAQ</a> describes no import from other assistants. Saved memories include details you explicitly ask ChatGPT to remember, so paste the summary from Gemini into a chat and ask it to remember the parts you care about, or put standing preferences in custom instructions. A user <a href="https://community.openai.com/t/feature-request-native-conversation-history-import-from-gemini-claude-and-other-ai-platforms/1406967" target="_blank" rel="noopener">asked OpenAI for a native import</a> on its community forum in October 2026, and no OpenAI reply appeared there.</p>
 
 <h2>Step 3: put the chats in a Project</h2>
-<p>A Project keeps the files and instructions available in every chat inside it, so you don't re-upload each time.</p>
+<p>A Project keeps the files and instructions available in every chat inside it, so you don't have to upload them again each time.</p>
 <ul>
-<li><b>Claude:</b> Projects, then New Project, then add the Markdown files with the + button and set project instructions. Anthropic's <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects" target="_blank" rel="noopener">Projects help</a> says context isn't shared between chats in a project unless it's in the project knowledge, and paid plans switch on retrieval automatically when knowledge nears the context limit.</li>
-<li><b>ChatGPT:</b> create a Project and add the files. OpenAI's <a href="https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt" target="_blank" rel="noopener">file upload help</a> lists 5 files per project on Free, 25 on Go and Plus, and 40 on Pro, Business, Enterprise and Edu. If you have more chats than that, combine related ones into one file.</li>
+<li>In Claude, go to Projects, then New Project, then add the Markdown files with the + button and set project instructions. Anthropic's <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects" target="_blank" rel="noopener">Projects help</a> says context isn't shared between chats in a project unless it's in the project knowledge, and paid plans switch on retrieval automatically when knowledge nears the context limit.</li>
+<li>In ChatGPT, create a Project and add the files. OpenAI's <a href="https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt" target="_blank" rel="noopener">file upload help</a> lists 5 files per project on Free, 25 on Go and Plus, and 40 on Pro, Business, Enterprise and Edu. If you have more chats than that, combine related ones into one file.</li>
 </ul>
 
 <h2>Step 4: a starting prompt</h2>
@@ -94,9 +94,9 @@ look them up in the files instead of guessing.</code></pre>
 
 <h2>What differs between Claude and ChatGPT</h2>
 <ul>
-<li><b>Memory:</b> Claude has a paste-in import; ChatGPT needs you to tell it what to remember.</li>
-<li><b>Project size:</b> ChatGPT counts files per project, so fewer, larger files fit better. Claude's limit is the size of the knowledge, with retrieval on paid plans.</li>
-<li><b>Free plans:</b> Claude Free allows up to five projects. ChatGPT Free allows five files per project.</li>
+<li>Claude has a paste-in memory import, while ChatGPT needs you to tell it what to remember.</li>
+<li>ChatGPT counts files per project, so fewer, larger files fit better. Claude's limit is the size of the knowledge, with retrieval on paid plans.</li>
+<li>On the free plans, Claude allows up to five projects and ChatGPT allows five files per project.</li>
 </ul>
 <p>Moving from ChatGPT instead? See <a href="/move-chatgpt-chats-to-claude/">moving ChatGPT chats to Claude</a>.</p>
 <h2>Common questions</h2>
