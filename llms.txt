@@ -35,3 +35,10 @@ Why people use it: when switching AI assistants. Claude's import brings over a m
 - Data: conversations are converted in the browser and not sent to Ferry. Settings and keys are stored locally in the browser, never uploaded. The only Ferry server is a license check (ferry-api.techcesories.workers.dev).
 - Affiliation: independent product, not affiliated with OpenAI, Anthropic, Google, Microsoft, or Mozilla
 - Contact: contactus@techcesories.com
+- [Export ChatGPT to Obsidian](https://ferry.techcesories.com/export-chatgpt-to-obsidian/): paste, the official export converted to notes with front matter, or one click into a vault.
+- [Move ChatGPT conversations to Claude](https://ferry.techcesories.com/move-chatgpt-chats-to-claude/): Claude's import brings memory only; how to bring conversations as Markdown into a Claude Project.
+- [Import ChatGPT or Claude chats into Gemini](https://ferry.techcesories.com/import-chats-into-gemini/): Gemini's import steps, 5 GB and 5-per-day limits, unavailable in the EEA, Switzerland and UK, fixing partial imports.
+- [ChatGPT export not working](https://ferry.techcesories.com/chatgpt-export-not-working/): fixes when the export email never arrives, the link expires or the ZIP won't open.
+- [Claude export link expired](https://ferry.techcesories.com/claude-export-link-expired/): the 24-hour, possibly single-use link, Team/Enterprise export setting, what the export omits.
+- [Gemini chats missing from Google Takeout](https://ferry.techcesories.com/gemini-takeout-chats-missing/): select My Activity > Gemini Apps, not the Gemini product (Gems only); other causes.
+- [Save Claude artifacts](https://ferry.techcesories.com/save-claude-artifacts/): Claude's export lists artifacts but omits their text; ways to keep them.
