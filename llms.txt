@@ -20,6 +20,7 @@ Why people use it: when switching AI assistants. Claude's import brings over a m
 - [Back up ChatGPT, Claude and Gemini chats](https://ferry.techcesories.com/back-up-ai-chats/): the three official exports compared.
 - [Export ChatGPT to Obsidian](https://ferry.techcesories.com/export-chatgpt-to-obsidian/): paste, the official export converted to notes with front matter, or one click into a vault.
 - [GPT-5.6 Sol retires December 23](https://ferry.techcesories.com/gpt-5-6-sol-retirement-save-chats/): what OpenAI has said about existing chats and how to save them.
+- [Could not load this ChatGPT conversation](https://ferry.techcesories.com/could-not-load-this-chatgpt-conversation/): What has worked when a chat won't open, and how to get the text.
 - [ChatGPT chats disappeared](https://ferry.techcesories.com/chatgpt-chats-disappeared/): where to look when chats go missing from the sidebar.
 - [Claude chat over the length limit](https://ferry.techcesories.com/claude-conversation-too-long/): what the message means and how to carry the chat into a new one.
 - [ChatGPT share link not working](https://ferry.techcesories.com/chatgpt-share-link-not-working/): why a shared link won't open and how to fix it.
@@ -48,6 +49,8 @@ Why people use it: when switching AI assistants. Claude's import brings over a m
 - [Move Gemini chats to Claude or ChatGPT](https://ferry.techcesories.com/move-gemini-chats-to-claude-or-chatgpt/): What carries over on its own and how to bring the conversations.
 - [Move chats to a new ChatGPT or Claude account](https://ferry.techcesories.com/move-chats-to-new-account/): Neither service transfers chats between accounts. What works instead.
 - [ChatGPT export split into several files](https://ferry.techcesories.com/chatgpt-export-multiple-json-files/): Read conversations-000.json, -001 and more as one set.
+- [Gemini chats disappeared](https://ferry.techcesories.com/gemini-chats-disappeared/): My Activity, the History setting, accounts and bugs, in that order.
+- [Claude share link not working](https://ferry.techcesories.com/claude-share-link-not-working/): The "You need access" message, expired invitations and work accounts.
 - [Gemini share link not working](https://ferry.techcesories.com/gemini-share-link-not-working/): Blank pages, missing share buttons and work accounts, with fixes.
 - [Nexus AI Chat Importer vs Ferry](https://ferry.techcesories.com/nexus-ai-chat-importer-vs-ferry/): An Obsidian plugin and a browser extension compared.
 - [Ferry vs Chat to Markdown](https://ferry.techcesories.com/ferry-vs-chat-to-markdown/): Two ways to save chats into Obsidian, side by side.
@@ -61,7 +64,7 @@ Why people use it: when switching AI assistants. Claude's import brings over a m
 ## Key facts
 - Product type: browser extension (Manifest V3), version 0.10.3
 - Install: Chrome Web Store, https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao
-- Browsers: Chrome, Edge, Brave, Arc, and Firefox on desktop (https://addons.mozilla.org/firefox/addon/ferry-chatgpt-claude-gemini-to/). Not available for Safari.
+- Browsers: Chrome, Edge, Brave and Arc on desktop. The Firefox add-on has a bug that stops exports and a fix is on the way; until then use the script at https://ferry.techcesories.com/chatgpt-claude-export-userscript/. Not available for Safari.
 - Operating systems: Windows, macOS, Linux
 - Supported sources: ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google, optional permission)
 - Export formats: Markdown, JSON, PDF

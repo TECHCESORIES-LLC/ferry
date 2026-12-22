@@ -8,6 +8,7 @@
   // phone or tablet gets a way to send the page to a computer instead of a
   // store button that can't install anything there.
   var AMO = 'https://addons.mozilla.org/firefox/addon/ferry-chatgpt-claude-gemini-to/';
+  var SCRIPT = 'https://greasyfork.org/en/scripts/612322-ferry-export-chatgpt-and-claude-chats-to-markdown';
   var installs = $$('a[href*="chromewebstore.google.com/detail/"]').filter(function (a) { return a.href.indexOf('/reviews') < 0; });
   var ua = navigator.userAgent;
   var handheld = /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -38,10 +39,24 @@
       a.insertAdjacentElement('afterend', note);
     });
   } else if (/Firefox\//.test(ua)) {
+    // The published Firefox add-on (0.10.3) can't finish an export. Until the fix is out,
+    // Firefox visitors get the script instead. When 0.10.5 is live, set this to true.
+    var FIREFOX_READY = false;
     installs.forEach(function (a) {
-      a.href = AMO + '?utm_source=ferry-site&utm_medium=' + encodeURIComponent(page);
-      a.textContent = a.textContent.replace('Chrome', 'Firefox');
       a.setAttribute('data-goatcounter-click', (a.getAttribute('data-goatcounter-click') || 'cta') + '-firefox');
+      if (FIREFOX_READY) {
+        a.href = AMO + '?utm_source=ferry-site&utm_medium=' + encodeURIComponent(page);
+        a.textContent = a.textContent.replace('Chrome', 'Firefox');
+        return;
+      }
+      var small = !!a.closest('nav');
+      a.href = page === 'chatgpt-claude-export-userscript' ? SCRIPT : '/chatgpt-claude-export-userscript/';
+      a.textContent = small ? 'Firefox script' : 'Get the free script for Firefox';
+      if (small) return;
+      var note = document.createElement('span');
+      note.style.cssText = 'display:block;flex-basis:100%;margin-top:10px;font-size:14px;line-height:1.45;opacity:.85';
+      note.textContent = "Ferry's Firefox add-on has a bug that stops exports, and a fix is on the way. The script saves ChatGPT and Claude chats as Markdown until then.";
+      a.insertAdjacentElement('afterend', note);
     });
   }
 
