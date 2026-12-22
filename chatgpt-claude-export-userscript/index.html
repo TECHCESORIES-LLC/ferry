@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT and Claude Export Userscript (Free) | Ferry</title>
+<meta name="description" content="A free userscript that adds an Export .md button to ChatGPT and Claude. How to install it with Tampermonkey, and how it differs from the Ferry extension." />
+<link rel="canonical" href="https://ferry.techcesories.com/chatgpt-claude-export-userscript/" />
+<meta name="theme-color" content="#051a1f" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ferry" />
+<meta property="og:title" content="ChatGPT and Claude Export Userscript (Free) | Ferry" />
+<meta property="og:description" content="A free userscript that adds an Export .md button to ChatGPT and Claude. How to install it with Tampermonkey, and how it differs from the Ferry extension." />
+<meta property="og:url" content="https://ferry.techcesories.com/chatgpt-claude-export-userscript/" />
+<meta property="og:image" content="https://ferry.techcesories.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ChatGPT and Claude Export Userscript (Free) | Ferry" />
+<meta name="twitter:description" content="A free userscript that adds an Export .md button to ChatGPT and Claude. How to install it with Tampermonkey, and how it differs from the Ferry extension." />
+<meta name="twitter:image" content="https://ferry.techcesories.com/og.png" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "A free userscript that exports ChatGPT and Claude chats to Markdown", "description": "A free userscript that adds an Export .md button to ChatGPT and Claude. How to install it with Tampermonkey, and how it differs from the Ferry extension.", "url": "https://ferry.techcesories.com/chatgpt-claude-export-userscript/", "image": "https://ferry.techcesories.com/og.png", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}, "publisher": {"@type": "Organization", "name": "Techcesories LLC", "url": "https://ferry.techcesories.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ferry", "item": "https://ferry.techcesories.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://ferry.techcesories.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Export userscript", "item": "https://ferry.techcesories.com/chatgpt-claude-export-userscript/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the userscript free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It has no paid version and no limits."}}, {"@type": "Question", "name": "Does it work with Gemini?", "acceptedAnswer": {"@type": "Answer", "text": "No. Use the Ferry extension for Gemini."}}, {"@type": "Question", "name": "Can it export every chat at once?", "acceptedAnswer": {"@type": "Answer", "text": "No, it saves the chat you have open. Ferry Pro exports your whole history to one ZIP."}}, {"@type": "Question", "name": "Can I use the script and the extension together?", "acceptedAnswer": {"@type": "Answer", "text": "You can, but you don't need both. The extension covers what the script does."}}, {"@type": "Question", "name": "Does it send my chats anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. It talks only to the site it's running on."}}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/site.css?v=1205b" />
+</head><body>
+<a class="skip" href="#top">Skip to content</a>
+<div class="page-bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72" srcset="https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=1400&q=72 1400w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2000&q=72 2000w, https://images.unsplash.com/photo-1762838896748-12aba8c2a7b8?auto=format&fit=crop&w=2800&q=72 2800w" sizes="100vw" alt="" style="object-position:center" decoding="async"></div>
+<header class="top" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Ferry home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f0a73a"/><path d="M7 19h18l-2.6 5.2a2 2 0 0 1-1.8 1.1H11.4a2 2 0 0 1-1.8-1.1z" fill="#0a1c1f"/><path d="M11 17V11h7l3 6z" fill="#0a1c1f"/><path d="M14 9V7h3v2" stroke="#0a1c1f" stroke-width="1.6" fill="none"/></svg>
+      Ferry
+    </a>
+    <nav aria-label="Main">
+      <a href="/#crossing">How it works</a>
+      <a href="/#try">Try it</a>
+      <a href="/#fares">Pricing</a>
+      <a href="/#questions">Questions</a>
+      <a href="/guides/">Guides</a>
+      <a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao?utm_source=ferry-site&amp;utm_medium=chatgpt-claude-export-userscript" data-goatcounter-click="cta-nav" target="_blank" rel="noopener">Add to Chrome</a>
+    </nav>
+  </div>
+</header>
+<main id="top" class="article"><div class="wrap"><div class="sheet glass">
+<p class="crumb"><a href="/">Ferry</a> / <a href="/guides/">Guides</a> / Export userscript</p>
+<h1>A free userscript that exports ChatGPT and Claude chats to Markdown</h1>
+<p class="updated">Published December 22, 2026</p>
+<div class="quick"><p>If you already use Tampermonkey or Violentmonkey, install the script from Greasy Fork. It adds one button to ChatGPT and Claude that saves the open chat as Markdown. If you don't use a script manager, the extension is less work.</p><a class="btn btn--beacon btn--sm" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao?utm_source=ferry-site&amp;utm_medium=chatgpt-claude-export-userscript" data-goatcounter-click="cta-top" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></div>
+<p class="lead">The <a href="https://greasyfork.org/en/scripts/612322-ferry-export-chatgpt-and-claude-chats-to-markdown" target="_blank" rel="noopener">Ferry userscript on Greasy Fork</a> puts an <b>Export .md</b> button in the corner of the chat you have open. Click it to download the chat. Hold Shift and click to copy it.</p>
+
+<h2>Install it with Tampermonkey</h2>
+<ol>
+<li class="step">Add Tampermonkey to your browser from its extension store.</li>
+<li class="step">In Chrome, right-click the Tampermonkey icon, choose <b>Manage extension</b> and turn on <b>Allow User Scripts</b>. Tampermonkey's <a href="https://www.tampermonkey.net/faq.php?q=Q209" target="_blank" rel="noopener">FAQ</a> says Chrome 138 and later need this. Scripts won't run without it.</li>
+<li class="step">Open the <a href="https://greasyfork.org/en/scripts/612322-ferry-export-chatgpt-and-claude-chats-to-markdown" target="_blank" rel="noopener">script's page</a> and click <b>Install this script</b>.</li>
+<li class="step">Reload ChatGPT or Claude and open a chat. The button is at the bottom right.</li>
+</ol>
+
+<h2>Script or extension?</h2>
+<table>
+<tr><th></th><th>Userscript</th><th>Ferry extension</th></tr>
+<tr><td>Sites</td><td>ChatGPT, Claude</td><td>ChatGPT, Claude, Gemini</td></tr>
+<tr><td>Formats</td><td>Markdown file, or copy</td><td>Markdown, PDF, JSON, copy, Obsidian</td></tr>
+<tr><td>Whole history</td><td>No</td><td>With Ferry Pro</td></tr>
+<tr><td>Needs</td><td>A script manager</td><td>Chrome, Edge, Brave, Arc or Firefox</td></tr>
+<tr><td>Price</td><td>Free</td><td>Free for single chats</td></tr>
+</table>
+
+<h2>What the script can see</h2>
+<p>It runs on chatgpt.com and claude.ai only. It reads the chat you have open through the site you're already signed in to, and it contacts no other server. The code isn't minified, so you can read all of it on the <b>Code</b> tab before you install.</p>
+
+<h2>Safari</h2>
+<p>Ferry has no Safari extension. The free, open-source <a href="https://github.com/quoid/userscripts" target="_blank" rel="noopener">Userscripts app</a> runs scripts in Safari, so this one may work there, but we haven't tested it. If you try it, <a href="mailto:contactus@techcesories.com">tell us how it went</a>.</p>
+
+<h2>If the button doesn't show</h2>
+<ul>
+<li>Open a saved chat. The button stays hidden on the new chat page.</li>
+<li>Reload the tab after installing.</li>
+<li>In Chrome, check <b>Allow User Scripts</b> again.</li>
+<li>If it says "Sign in, then try again", your session ended. Sign in to the site and click it once more.</li>
+</ul>
+<h2>Common questions</h2>
+<details><summary>Is the userscript free?</summary><p>Yes. It has no paid version and no limits.</p></details><details><summary>Does it work with Gemini?</summary><p>No. Use the Ferry extension for Gemini.</p></details><details><summary>Can it export every chat at once?</summary><p>No, it saves the chat you have open. Ferry Pro exports your whole history to one ZIP.</p></details><details><summary>Can I use the script and the extension together?</summary><p>You can, but you don't need both. The extension covers what the script does.</p></details><details><summary>Does it send my chats anywhere?</summary><p>No. It talks only to the site it's running on.</p></details>
+<p class="cta"><a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao?utm_source=ferry-site&amp;utm_medium=chatgpt-claude-export-userscript" data-goatcounter-click="cta-install" target="_blank" rel="noopener">Add Ferry to Chrome, free</a></p>
+<p class="related">More guides: <a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a> · <a href="/export-claude-to-markdown/">Export Claude to Markdown</a> · <a href="/is-ferry-safe/">Is Ferry safe?</a></p>
+</div></div></main>
+<footer class="foot">
+    <div class="wrap">
+    <div class="foot__close">
+      <h2 class="mega">Keep every chat you've ever had</h2>
+      <a class="btn btn--beacon" href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao?utm_source=ferry-site&amp;utm_medium=chatgpt-claude-export-userscript" data-goatcounter-click="cta-close" target="_blank" rel="noopener">Add to Chrome, free</a>
+    </div>
+    <div class="foot__row">
+      <div><p class="foot__about">Ferry is a browser extension by Techcesories LLC, Georgia. Not affiliated with OpenAI, Anthropic or Google.</p></div>
+      <div><h3>Guides</h3><ul><li><a href="/conversations-json-to-markdown/">Free conversations.json converter</a></li><li><a href="/export-chatgpt-to-markdown/">Export ChatGPT to Markdown</a></li><li><a href="/export-chatgpt-to-pdf/">Export ChatGPT to PDF</a></li><li><a href="/export-claude-to-markdown/">Export Claude to Markdown</a></li><li><a href="/export-claude-to-obsidian/">Export Claude to Obsidian</a></li><li><a href="/back-up-ai-chats/">Back up all your AI chats</a></li><li><a href="/move-chatgpt-chats-to-claude/">Move ChatGPT chats to Claude</a></li><li><a href="/chatgpt-export-not-working/">ChatGPT export not working</a></li><li><a href="/best-ai-chat-export-extensions/">Compare export extensions</a></li><li><a href="/guides/">All guides</a></li></ul></div>
+      <div><h3>Ferry</h3><ul><li><a href="/#crossing">How it works</a></li><li><a href="/#fares">Pricing</a></li><li><a href="https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao/reviews" target="_blank" rel="noopener" data-goatcounter-click="cta-review">Leave a review</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="mailto:contactus@techcesories.com">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li></ul></div>
+    </div>
+    <div class="foot__legal"><span>© 2026 Techcesories LLC · Photographs via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span><span>ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic. Gemini is a trademark of Google LLC.</span></div>
+  </div>
+</footer>
+<script src="/home.js?v=1205b" defer></script>
+<script data-goatcounter="https://techcesories.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
