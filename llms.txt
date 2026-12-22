@@ -64,7 +64,7 @@ Why people use it: when switching AI assistants. Claude's import brings over a m
 ## Key facts
 - Product type: browser extension (Manifest V3), version 0.10.3
 - Install: Chrome Web Store, https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao
-- Browsers: Chrome, Edge, Brave and Arc on desktop. The Firefox add-on has a bug that stops exports and a fix is on the way; until then use the script at https://ferry.techcesories.com/chatgpt-claude-export-userscript/. Not available for Safari.
+- Browsers: Chrome, Edge, Brave and Arc on desktop. The Firefox add-on has a bug that stops exports and a fix is on the way; until then use the free converter at https://ferry.techcesories.com/conversations-json-to-markdown/ with a data export. Not available for Safari.
 - Operating systems: Windows, macOS, Linux
 - Supported sources: ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google, optional permission)
 - Export formats: Markdown, JSON, PDF
