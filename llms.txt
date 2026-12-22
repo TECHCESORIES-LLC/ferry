@@ -19,6 +19,11 @@ Why people use it: when switching AI assistants. Claude's import brings over a m
 - [Export Claude to Markdown](https://ferry.techcesories.com/export-claude-to-markdown/): copy replies, convert the official export, or one-click export.
 - [Back up ChatGPT, Claude and Gemini chats](https://ferry.techcesories.com/back-up-ai-chats/): the three official exports compared.
 - [Export ChatGPT to Obsidian](https://ferry.techcesories.com/export-chatgpt-to-obsidian/): paste, the official export converted to notes with front matter, or one click into a vault.
+- [GPT-5.6 Sol retires December 23](https://ferry.techcesories.com/gpt-5-6-sol-retirement-save-chats/): what OpenAI has said about existing chats and how to save them.
+- [ChatGPT chats disappeared](https://ferry.techcesories.com/chatgpt-chats-disappeared/): where to look when chats go missing from the sidebar.
+- [Claude chat over the length limit](https://ferry.techcesories.com/claude-conversation-too-long/): what the message means and how to carry the chat into a new one.
+- [ChatGPT share link not working](https://ferry.techcesories.com/chatgpt-share-link-not-working/): why a shared link won't open and how to fix it.
+- [Free ChatGPT and Claude export userscript](https://ferry.techcesories.com/chatgpt-claude-export-userscript/): a Greasy Fork script that saves the open chat as Markdown.
 - [ChatGPT says you're out of usage in an old chat](https://ferry.techcesories.com/chatgpt-out-of-usage-existing-chats/): existing chats that refuse messages after a usage limit; save the chat and continue it elsewhere.
 - [Move ChatGPT conversations to Claude](https://ferry.techcesories.com/move-chatgpt-chats-to-claude/): Claude's import brings memory only; how to bring conversations as Markdown into a Claude Project.
 - [Import ChatGPT or Claude chats into Gemini](https://ferry.techcesories.com/import-chats-into-gemini/): Gemini's import steps, 5 GB and 5-per-day limits, unavailable in the EEA, Switzerland and UK, fixing partial imports.
