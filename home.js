@@ -4,6 +4,47 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
 
+  // Ferry installs in desktop browsers. Firefox gets its own store link, and a
+  // phone or tablet gets a way to send the page to a computer instead of a
+  // store button that can't install anything there.
+  var AMO = 'https://addons.mozilla.org/firefox/addon/ferry-chatgpt-claude-gemini-to/';
+  var installs = $$('a[href*="chromewebstore.google.com/detail/"]').filter(function (a) { return a.href.indexOf('/reviews') < 0; });
+  var ua = navigator.userAgent;
+  var handheld = /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var page = location.pathname.replace(/^\/|\/$/g, '') || 'home';
+  if (handheld) {
+    var link = location.origin + location.pathname + '?ref=sent-from-phone';
+    var send = function (e) {
+      e.preventDefault();
+      var a = e.currentTarget;
+      var copied = function () { a.textContent = 'Link copied. Open it on your computer'; };
+      if (navigator.share) navigator.share({ title: document.title, url: link }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(link).then(copied, function () { prompt('Copy this link and open it on your computer:', link); });
+      else prompt('Copy this link and open it on your computer:', link);
+    };
+    installs.forEach(function (a) {
+      var small = !!a.closest('nav');
+      a.textContent = small ? 'Send to computer' : 'Send this page to my computer';
+      a.setAttribute('href', link);
+      a.setAttribute('role', 'button');
+      a.removeAttribute('target');
+      a.setAttribute('data-goatcounter-click', 'phone-' + (a.getAttribute('data-goatcounter-click') || 'send'));
+      a.addEventListener('click', send);
+      if (small) return;
+      var note = document.createElement('span');
+      note.className = 'phone-note';
+      note.style.cssText = 'display:block;flex-basis:100%;margin-top:10px;font-size:14px;line-height:1.45;opacity:.85';
+      note.textContent = 'Ferry works in desktop browsers. Send yourself the link and add it there, free.';
+      a.insertAdjacentElement('afterend', note);
+    });
+  } else if (/Firefox\//.test(ua)) {
+    installs.forEach(function (a) {
+      a.href = AMO + '?utm_source=ferry-site&utm_medium=' + encodeURIComponent(page);
+      a.textContent = a.textContent.replace('Chrome', 'Firefox');
+      a.setAttribute('data-goatcounter-click', (a.getAttribute('data-goatcounter-click') || 'cta') + '-firefox');
+    });
+  }
+
   // Header gets a ground once you leave the top.
   var top = $('#topbar');
   function onScroll() { if (top) top.classList.toggle('is-scrolled', scrollY > 40); }

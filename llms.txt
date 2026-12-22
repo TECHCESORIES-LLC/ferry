@@ -19,6 +19,7 @@ Why people use it: when switching AI assistants. Claude's import brings over a m
 - [Export Claude to Markdown](https://ferry.techcesories.com/export-claude-to-markdown/): copy replies, convert the official export, or one-click export.
 - [Back up ChatGPT, Claude and Gemini chats](https://ferry.techcesories.com/back-up-ai-chats/): the three official exports compared.
 - [Export ChatGPT to Obsidian](https://ferry.techcesories.com/export-chatgpt-to-obsidian/): paste, the official export converted to notes with front matter, or one click into a vault.
+- [ChatGPT says you're out of usage in an old chat](https://ferry.techcesories.com/chatgpt-out-of-usage-existing-chats/): existing chats that refuse messages after a usage limit; save the chat and continue it elsewhere.
 - [Move ChatGPT conversations to Claude](https://ferry.techcesories.com/move-chatgpt-chats-to-claude/): Claude's import brings memory only; how to bring conversations as Markdown into a Claude Project.
 - [Import ChatGPT or Claude chats into Gemini](https://ferry.techcesories.com/import-chats-into-gemini/): Gemini's import steps, 5 GB and 5-per-day limits, unavailable in the EEA, Switzerland and UK, fixing partial imports.
 - [ChatGPT export not working](https://ferry.techcesories.com/chatgpt-export-not-working/): fixes when the export email never arrives, the link expires or the ZIP won't open.
@@ -55,7 +56,7 @@ Why people use it: when switching AI assistants. Claude's import brings over a m
 ## Key facts
 - Product type: browser extension (Manifest V3), version 0.10.3
 - Install: Chrome Web Store, https://chromewebstore.google.com/detail/jccpfaknkdpnekdhgchkildnmphgmgao
-- Browsers: Chrome, Edge, Brave, Arc. Not yet available for Firefox or Safari.
+- Browsers: Chrome, Edge, Brave, Arc, and Firefox on desktop (https://addons.mozilla.org/firefox/addon/ferry-chatgpt-claude-gemini-to/). Not available for Safari.
 - Operating systems: Windows, macOS, Linux
 - Supported sources: ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google, optional permission)
 - Export formats: Markdown, JSON, PDF
